@@ -174,6 +174,67 @@
     @apply mt-5 text-label text-muted;
   }
 
+  // Error message under the quote form: bold, boxed, and hard to miss
+  [data-form-status][data-state="error"] {
+    @apply rounded-md border-l-4 border-accent bg-surface-alt px-4 py-3 font-semibold text-accent-text;
+  }
+
+  // Shown in the quote form's status line after a successful submit
+  .form-success {
+    @apply inline-flex items-center gap-3 font-semibold text-navy;
+
+    @keyframes form-success-pop {
+      from { transform: scale(0.4); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes form-success-draw {
+      from { stroke-dashoffset: 1; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes form-success-in {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    &__icon {
+      @apply inline-grid size-9 shrink-0 place-items-center rounded-full bg-accent text-on-accent;
+      animation: form-success-pop 0.45s var(--ease-brand) both;
+    }
+
+    &__icon svg {
+      @apply size-5;
+    }
+
+    &__check {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: form-success-draw 0.5s var(--ease-brand) 0.25s forwards;
+    }
+
+    &__text {
+      animation: form-success-in 0.5s var(--ease-brand) 0.4s both;
+    }
+
+    @include reduced-motion {
+      &__icon,
+      &__text {
+        animation: none;
+      }
+
+      &__check {
+        animation: none;
+        stroke-dashoffset: 0;
+      }
+    }
+  }
+
   // Feature grid
   .feature-grid {
     position: relative;

@@ -373,6 +373,70 @@
     root.dataset.ready = '';
   }
 
+  /* ---------- Quote form ---------- */
+  document.querySelectorAll('[data-quote-form]').forEach((form) => {
+    const status = form.querySelector('[data-form-status]');
+    const submit = form.querySelector('button[type="submit"]');
+    const started = form.querySelector('[data-form-started]');
+    if (started) started.value = String(Date.now());
+
+    const setStatus = (message, state) => {
+      if (!status) return;
+      status.textContent = message;
+      status.dataset.state = state;
+    };
+
+    const phone = form.querySelector('input[name="phone"]');
+    const checkPhone = () => {
+      if (!phone) return;
+      const digits = phone.value.replace(/\D/g, '');
+      const ok = digits.length === 10 || (digits.length === 11 && digits[0] === '1');
+      phone.setCustomValidity(phone.value.trim() === '' || ok ? '' : 'Enter a 10-digit US phone number.');
+    };
+    if (phone) phone.addEventListener('input', checkPhone);
+
+    // Static markup only: no user input goes into this HTML
+    const showSuccess = () => {
+      if (!status) return;
+      status.dataset.state = 'success';
+      status.innerHTML = '<span class="form-success">'
+        + '<span class="form-success__icon" aria-hidden="true">'
+        + '<svg viewBox="0 0 24 24"><path class="form-success__check" pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+        + '</span>'
+        + '<span class="form-success__text">Thanks. We received your request and will be in touch shortly.</span>'
+        + '</span>';
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      checkPhone();
+      if (!form.reportValidity()) return;
+
+      submit.disabled = true;
+      setStatus('Sending your request…', 'pending');
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          form.reset();
+          if (started) started.value = String(Date.now());
+          showSuccess();
+        } else {
+          setStatus(data.error || 'Something went wrong. Please call us at (714) 515-4284.', 'error');
+        }
+      } catch {
+        setStatus('We could not reach the server. Please call us at (714) 515-4284.', 'error');
+      } finally {
+        submit.disabled = false;
+      }
+    });
+  });
+
   /* ---------- Font verification hook ---------- */
   if (document.fonts) {
     document.fonts.ready.then(() => {

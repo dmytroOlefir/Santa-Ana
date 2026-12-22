@@ -184,7 +184,7 @@
           </div>
         </div>
 
-        <form data-reveal id="contact" class="quote-card md:mr-6" action="#" method="post" aria-labelledby="quote-title">
+        <form data-reveal id="contact" class="quote-card md:mr-6" data-quote-form action="/send-quote.php" method="post" aria-labelledby="quote-title">
           <div class="quote-card__frame"  aria-hidden="true"></div>
           <header class="quote-card__header">
             <h2 id="quote-title" class="h3 text-navy mb-1">Request a quote</h2>
@@ -221,14 +221,16 @@
               <label for="quote-vehicle">Vehicle year, make, model, affected door, and symptoms</label>
               <textarea id="quote-vehicle" name="vehicle" rows="4" required></textarea>
             </div>
-            <div class="quote-card__full quote-card__submit">
-              <div class="quote-card__check">
-                <label for="quote-check">Quick check: 2 + 4 = ?</label>
-                <input id="quote-check" name="check" type="text" inputmode="numeric" required>
+            <div class="quote-card__full quote-card__submit sm:grid-cols-1">
+              <div class="hidden" aria-hidden="true">
+                <label for="quote-website">Leave this field empty</label>
+                <input id="quote-website" name="website" type="text" tabindex="-1" autocomplete="off">
               </div>
+              <input type="hidden" name="started" data-form-started>
               <button type="submit" class="group button button--secondary min-h-12 w-full">
                 <span>Send request</span>
               </button>
+              <p data-form-status role="status" aria-live="polite" class="min-h-6 text-label text-muted sm:col-span-full"></p>
             </div>
           </div>
           <p class="quote-card__note">You get a vehicle-specific quote before any work is scheduled.</p>
