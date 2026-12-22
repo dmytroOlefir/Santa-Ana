@@ -1,0 +1,42 @@
+@use "../global" as *;
+
+// Form
+@layer base {
+  label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: var(--text-small);
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-control-border);
+    border-radius: var(--radius-none);
+    background: #fff;
+    color: var(--color-ink);
+    font: inherit;
+    font-size: var(--text-small);
+    transition: border-color 450ms var(--ease-brand);
+
+    &::placeholder {
+      color: var(--color-muted);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-focus-ring);
+      outline-offset: 2px;
+      border-color: var(--color-navy);
+    }
+  }
+
+  textarea {
+    min-height: 7rem;
+    resize: vertical;
+  }
+}

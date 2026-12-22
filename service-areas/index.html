@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mobile Auto Glass Service Areas | Santa Ana Mobile Auto Glass</title>
+  <meta name="description" content="Explore Santa Ana Mobile Auto Glass service areas in Santa Ana, CA, and Orange County. Find covered neighborhoods and ZIP codes. Call (714) 515-4284.">
+  <link rel="preload" href="../assets/fonts/onest/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/geist/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../assets/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png">
+  <link rel="stylesheet" href="../dist/styles.css">
+  <link rel="stylesheet" href="../assets/vendor/leaflet/leaflet.css">
+</head>
+<body id="top">
+  <a href="#main"
+     class="absolute -top-16 left-4 z-20 bg-ink px-4 py-3 font-semibold text-surface no-underline focus:top-4">Skip to content</a>
+
+  <header class="sticky top-0 z-30 border-b border-divider bg-surface">
+    <div class="bg-navy py-1.5 text-xs text-white">
+      <div class="container">
+        <div class="flex justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span>Monday to Sunday - 7 AM to 9 PM</span>
+            <span aria-hidden="true" class="hidden size-1.5 flex-none bg-accent md:block"></span>
+            <address class="hidden not-italic md:block">
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=1058+E+First+St,+Santa+Ana,+CA+92701"
+                 target="_blank" rel="noopener">1058 E First St, Santa Ana, CA 92701</a>
+            </address>
+          </div>
+          <a href="tel:+17145154284">(714) 515-4284</a>
+        </div>
+      </div>
+    </div>
+    <div class="container flex items-center justify-between gap-6 py-2">
+      <a href="/" class="inline-flex min-h-10 items-center">
+        <img src="../assets/images/logo.webp" width="500" height="327" alt="Santa Ana Mobile Auto Glass"
+             class="h-11 w-auto sm:h-13 md:h-20">
+      </a>
+
+      <button type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle class="menu-toggle lg:hidden">
+        <span class="menu-toggle__label" aria-hidden="true">
+          <span>Menu</span>
+          <span>Close</span>
+        </span>
+        <span class="menu-toggle__icon" aria-hidden="true"></span>
+        <span class="sr-only">Menu</span>
+      </button>
+
+      <nav id="site-nav" aria-label="Main" data-menu data-lenis-prevent class="site-nav">
+        <ul class="main-menu">
+          <li class="main-menu__has-mega" data-mega>
+            <button type="button" class="main-menu__trigger" aria-expanded="false" aria-controls="services-menu" data-mega-toggle>
+              Services<span class="main-menu__chevron" aria-hidden="true"></span>
+            </button>
+
+            <div id="services-menu" class="mega-menu" data-mega-panel>
+              <div class="mega-menu__inner">
+                <div class="mega-menu__clip">
+                  <div class="mega-menu__layout">
+                    <div class="mega-menu__featured">
+                      <div class="mega-menu__media">
+                        <div class="mega-menu__frame">
+                          <img src="../assets/images/services/auto-glass-repair-600.webp" srcset="../assets/images/services/auto-glass-repair-400.webp 400w, ../assets/images/services/auto-glass-repair-600.webp 600w, ../assets/images/services/auto-glass-repair-800.webp 800w" sizes="(min-width: 1536px) 440px, 373px" width="800" height="800" loading="lazy" decoding="async"
+                               alt="" class="mega-menu__image">
+                        </div>
+                      </div>
+                      <span class="mega-menu__title">Auto glass repair</span>
+                      <span class="mega-menu__desc">Chips and short cracks repaired at your location, keeping the factory glass and seal in place.</span>
+                      <a class="button button--primary button--on-navy" href="/auto-glass-repair/">Learn about auto glass repair</a>
+                    </div>
+
+                    <div class="mega-menu__groups">
+                      <div class="mega-menu__group">
+                        <p class="mega-menu__label" id="mega-windshield">Windshield</p>
+                        <ul class="mega-menu__list" aria-labelledby="mega-windshield">
+                          <li class="lg:hidden"><a href="/auto-glass-repair/">Auto glass repair</a></li>
+                          <li><a href="/windshield-repair/">Windshield repair</a></li>
+                          <li><a href="/windshield-replacement/">Windshield replacement</a></li>
+                          <li><a href="/adas-calibration/">ADAS calibration</a></li>
+                        </ul>
+                      </div>
+
+                      <div class="mega-menu__group">
+                        <p class="mega-menu__label" id="mega-windows">Windows and glass</p>
+                        <ul class="mega-menu__list" aria-labelledby="mega-windows">
+                          <li><a href="/auto-glass-replacement/">Auto glass replacement</a></li>
+                          <li><a href="/car-window-replacement/">Car window replacement</a></li>
+                          <li><a href="/side-window-replacement/">Side window replacement</a></li>
+                          <li><a href="/rear-glass-replacement/">Rear glass replacement</a></li>
+                          <li><a href="/window-regulator-repair/">Window regulator repair</a></li>
+                        </ul>
+                      </div>
+
+                      <div class="mega-menu__group">
+                        <p class="mega-menu__label" id="mega-specialty">Specialty vehicles</p>
+                        <ul class="mega-menu__list" aria-labelledby="mega-specialty">
+                          <li><a href="/tesla-windshield-repair-replacement/">Tesla windshield repair and replacement</a></li>
+                          <li><a href="/semi-truck-windshield-repair-replacement/">Semi truck windshield repair and replacement</a></li>
+                          <li><a href="/rv-windshield-repair-replacement/">RV windshield repair and replacement</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>
+            <a href="/service-areas/" aria-current="page">Areas We Serve</a>
+          </li>
+          <li>
+            <a href="/auto-glass-insurance/">Insurance</a>
+          </li>
+          <li>
+            <a href="/about-us/">About Us</a>
+          </li>
+          <li class="main-menu__cta">
+            <a class="button button--secondary" href="/contact-us/">Contact Us</a>
+          </li>
+        </ul>
+
+        <div class="site-nav__footer lg:hidden">
+          <a class="site-nav__phone" href="tel:+17145154284">(714) 515-4284</a>
+          <p class="site-nav__hours">Monday to Sunday, 7 AM to 9 PM</p>
+          <a class="button button--primary button--on-navy w-full" href="/contact-us/">Contact Us</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="bg-surface">
+    <section aria-labelledby="hero-title" data-hero class="decor-glare bg-navy py-12 text-surface sm:pt-16 md:pb-20 xl:py-24">
+      <div class="container grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
+        <div class="lg:col-span-6">
+          <h1 id="hero-title" data-hero-copy class="h1 mb-8 max-w-160 text-surface">
+            <span>Areas Served</span> in Santa Ana, CA
+          </h1>
+          <div data-hero-copy class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+            <a href="tel:+17145154284" aria-label="Call Santa Ana Mobile Auto Glass at (714) 515-4284"
+               class="button button--primary button--on-navy w-full sm:w-auto">Call: (714) 515-4284</a>
+            <a href="#area-map" class="button w-full border-surface/60 text-surface hover:bg-surface hover:text-navy sm:w-auto">View the map</a>
+          </div>
+        </div>
+
+        <nav data-hero-copy aria-label="Jump to a city" class="lg:col-span-6">
+          <ul class="area-index" role="list">
+            <li><a href="#city-santa-ana">Santa Ana</a></li>
+            <li><a href="#city-anaheim">Anaheim</a></li>
+            <li><a href="#city-brea">Brea</a></li>
+            <li><a href="#city-buena-park">Buena Park</a></li>
+            <li><a href="#city-costa-mesa">Costa Mesa</a></li>
+            <li><a href="#city-cypress">Cypress</a></li>
+            <li><a href="#city-fountain-valley">Fountain Valley</a></li>
+            <li><a href="#city-fullerton">Fullerton</a></li>
+            <li><a href="#city-garden-grove">Garden Grove</a></li>
+            <li><a href="#city-huntington-beach">Huntington Beach</a></li>
+            <li><a href="#city-irvine">Irvine</a></li>
+            <li><a href="#city-lake-forest">Lake Forest</a></li>
+            <li><a href="#city-newport-beach">Newport Beach</a></li>
+            <li><a href="#city-orange">Orange</a></li>
+            <li><a href="#city-placentia">Placentia</a></li>
+            <li><a href="#city-stanton">Stanton</a></li>
+            <li><a href="#city-tustin">Tustin</a></li>
+            <li><a href="#city-westminster">Westminster</a></li>
+            <li><a href="#city-yorba-linda">Yorba Linda</a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <section aria-labelledby="areas-title" class="bg-surface py-12 md:py-24">
+      <div class="container">
+        <div class="mb-10 grid grid-cols-1 gap-4 md:mb-14 lg:grid-cols-2 lg:items-end lg:gap-16">
+          <h2 data-reveal id="areas-title" class="text-navy">Cities and Communities Within Our Service Area</h2>
+          <div data-reveal class="prose max-w-180 text-muted md:text-lg">
+            <p>Our service territory extends across Orange County, covering 19 listed incorporated cities throughout North Orange County, Central Orange County, South Orange County, West Orange County, and coastal communities.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
+          <div data-reveal>
+            <h3 class="mb-6 text-navy">Cities</h3>
+            <ul class="area-directory" role="list">
+            <li id="city-santa-ana" data-area-city>
+              <div class="area-entry__header">
+                <h4 data-area-name>Santa Ana, CA</h4>
+                <p>City &middot; Central Orange County</p>
+                <button type="button" data-area-show hidden>Show on map<span class="sr-only">: Santa Ana, CA</span></button>
+              </div>
+              <dl class="area-entry__details">
+                <div>
+                  <dt>Residential neighborhoods</dt>
+                  <dd>Floral Park, West Floral Park, French Park, Park Santiago, Washington Square, Wilshire Square, Heninger Park, Morrison Park, Riverview, South Coast, Delhi, Madison Park</dd>
+                </div>
+                <div>
+                  <dt>ZIP codes</dt>
+                  <dd data-area-zips>92704, 92703, 92707, 92705, 92701, 92706</dd>
+                </div>
+              </dl>
+            </li>
+            <li id="city-anaheim" data-area-city>
+              <div class="area-entry__header">
+                <h4 data-area-name>Anaheim, CA</h4>
+                <p>City &middot; North Orange County</p>
+                <button type="button" data-area-show hidden>Show on map<span class="sr-only">: Anaheim, CA</span></button>
+              </div>
+              <dl class="area-entry__details">
+                <div>
+                  <dt>Residential neighborhoods</dt>
+                  <dd>Anaheim Hills, Anaheim Colony Historic District, East Anaheim, West Anaheim, The Highlands, The Summit, Canyon Terrace, Historic Palm District</dd>
+                </div>
+                <div>
+                  <dt>ZIP codes</dt>
+                  <dd data-area-zips>92804, 92805, 92801, 92802, 92807, 92806, 92808</dd>
+                </div>
+              </dl>
+            </li>
+            <li id="city-brea" data-area-city>
+              <div class="area-entry__header">
+                <h4 data-area-name>Brea, CA</h4>
+                <p>City &middot; North Orange County</p>
+                <button type="button" data-area-show hidden>Show on map<span class="sr-only">: Brea, CA</span></button>
+              </div>
+              <dl class="area-entry__details">
+                <div>
+                  <dt>Residential neighborhoods</dt>
+                  <dd>Olinda Ranch, Blackstone, La Floresta, Country Hills, Walden Estates, Sommerset, Eagle Hills</dd>
+                </div>
+                <div>
+                  <dt>ZIP codes</dt>
+                  <dd data-area-zips>92821, 92823</dd>
+                </div>
+              </dl>
+            </li>
+            <li id="city-buena-park" data-area-city>
+              <div class="area-entry__header">
+                <h4 data-area-name>Buena Park, CA</h4>
+                <p>City &middot; North Orange County</p>
+                <button type="button" data-area-show hidden>Show on map<span class="sr-only">: Buena Park, CA</span></button>
+              </div>
+              <dl class="area-entry__details">
+                <div>
+                  <dt>Residential neighborhoods</dt>
+                  <dd>Los Coyotes, Bellehurst, San Tract, Presidents Tract, Buena Park Estates, Lakeside</dd>
+                </div>
+                <div>
+                  <dt>ZIP codes</dt>
+                  <dd data-area-zips>90620, 90621</dd>
+                </div>
+              </dl>
+            </li>
+            <li id="city-costa-mesa" data-area-city>
+              <div class="area-entry__header">
+                <h4 data-area-name>Costa Mesa, CA</h4>
+                <p>City &middot; Central Orange County</p>
+                <button type="button" data-area-show hidden>Show on map<span class="sr-only">: Costa Mesa, CA</span></button>
+              </div>
+              <dl class="area-entry__details">
+                <div>
+                  <dt>Residential neighborhoods</dt>
+                  <dd>Eastside Costa Mesa, Westside Costa Mesa, Mesa Verde, South Coast Metro, College Park, Mesa del Mar, Halecrest, Wimbledon Village</dd>
+                </div>
+                <div>
+                  <dt>ZIP codes</dt>
+                  <dd data-area-zips>92627, 92626</dd>
+                </div>
+              </dl>
+            </li>
+            <li id="city-cypress" data-area-city>
+              <div class="area-entry__header">
+                <h4 data-area-name>Cypress, CA</h4>
+                <p>City &middot; West Orange County</p>
+                <button type="button" data-area-show hidden>Show on map<span class="sr-only">: Cypress, CA</span></button>
+              </div>
+              <dl class="area-entry__details">
+                <div>
+                  <dt>Residential neighborhoods</dt>
+                  <dd>Cypress Village, Sorrento, College Park, Lincoln Village, Cypress Park, residential communities surrounding Oak Knoll Park</dd>
+                </div>
+                <div>
+                  <dt>ZIP codes</dt>
+                  <dd data-area-zips>90630</dd>
+                </div>
+              </dl>
+            </li>
+            <li id="city-fountain-valley" data-area-city>
+              <div class="area-entry__header">
+                <h4 data-area-name>Fountain Valley, CA</h4>
+                <p>City &middot; West Orange County</p>
+                <button type="button" data-area-show hidden>Show on map<span class="sr-only">: Fountain Valley, CA</span></button>
+              </div>
+              <dl class="area-entry__details">
+                <div>
+                  <dt>Residential neighborhoods</dt>
+                  <dd>Green Valley, Fountain Valley Estates, Stratford Homes, residential communities surrounding Mile Square Regional Park</dd>
+                </div>
+                <div>
+                  <dt>ZIP codes</dt>
+                  <dd data-area-zips>92708</dd>
+                </div>
+              </dl>
+            </li>
+            <li id="city-fullerton" data-area-city>
+              <div class="area-entry__header">
+                <h4 data-area-name>Fullerton, CA</h4>
+                <p>City &middot; North Orange County</p>
+                <button type="button" data-area-show hidden>Show on map<span class="sr-only">: Fullerton, CA</span></button>
+              </div>
+              <dl class="area-entry__details">
+                <div>
+                  <dt>Residential neighborhoods</dt>
+                  <dd>Sunny Hills, Golden Hills, Amerige Heights, Raymond Hills, Coyote Hills, President Homes, Downtown Fullerton</dd>
+                </div>
+                <div>
+                  <dt>ZIP codes</dt>
+                  <dd data-area-zips>92833, 92831, 92832, 92835</dd>
+                </div>
+              </dl>
+            </li>
+            <li id="city-garden-grove" data-area-city>
+              <div class="area-entry__header">
+                <h4 data-area-name>Garden Grove, CA</h4>
+                <p>City &middot; North Orange County</p>
+                <button type="button" data-area-show hidden>Show on map<span class="sr-only">: Garden Grove, CA</span></button>
+              </div>
+              <dl class="area-entry__details">
+                <div>
+                  <dt>Residential neighborhoods</dt>
+                  <dd>West Garden Grove, Eastgate, Garden Park, residential neighborhoods surrounding Little Saigon and Downtown Garden Grove</dd>
+                </div>
+                <div>
+                  <dt>ZIP codes</dt>
+                  <dd data-area-zips>92840, 92843, 92841, 92844, 92845</dd>
+                </div>
+              </dl>
+            </li>
+            <li id="city-huntington-beach" data-area-city>
+              <div class="area-entry__header">
+                <h4 data-area-name>Huntington Beach, CA</h4>
+                <p>City &middot; Coastal Orange County</p>
+                <button type="button" data-area-show hidden>Show on map<span class="sr-only">: Huntington Beach, CA</span></button>
+              </div>
+              <dl class="area-entry__details">
+                <div>
+                  <dt>Residential neighborhoods</dt>
+                  <dd>Huntington Harbour, Seacliff, Bolsa Chica, Pacific Sands, Downtown Huntington Beach, Gilbert Island, Davenport Island, Trinidad Island, Sunset Beach</dd>
+                </div>
+                <div>
+                  <dt>ZIP codes</dt>
+                  <dd data-area-zips>92647, 92646, 92648, 92649, 90742</dd>
+                </div>
+              </dl>
+            </li>
+            <li id="city-irvine" data-area-city>
+              <div class="area-entry__header">
+                <h4 data-area-name>Irvine, CA</h4>
+                <p>City &middot; Central Orange County</p>
+                <button type="button" data-area-show hidden>Show on map<span class="sr-only">: Irvine, CA</span></button>
+              </div>
+              <dl class="area-entry__details">
+                <div>
+                  <dt>Residential neighborhoods</dt>
+                  <dd>Woodbridge, Northwood, Westpark, Turtle Rock, University Park, Woodbury, Stonegate, Orchard Hills, Portola Springs, Quail Hill, Oak Creek, Turtle Ridge</dd>
+                </div>
+                <div>
+                  <dt>ZIP codes</dt>
+                  <dd data-area-zips>92618, 92620, 92612, 92604, 92606, 92602, 92614, 92603</dd>
+                </div>
+              </dl>
+            </li>
+            <li id="city-lake-forest" data-area-city>
+              <div class="area-entry__header">
+                <h4 data-area-name>Lake Forest, CA</h4>
+                <p>City &middot; South Orange County</p>
+                <button type="button" data-area-show hidden>Show on map<span class="sr-only">: Lake Forest, CA</span></button>
+              </div>
+              <dl class="area-entry__details">
+                <div>
+                  <dt>Residential neighborhoods</dt>
+                  <dd>El Toro, Foothill Ranch, Portola Hills, Baker Ranch, Serrano Park, Lake Forest Keys, The Woods, Serrano Summit</dd>
+                </div>
+                <div>
+                  <dt>ZIP codes</dt>
+                  <dd data-area-zips>92630, 92610, 92679</dd>
+                </div>
+              </dl>
+            </li>
+            <li id="city-newport-beach" data-area-city>
+              <div class="area-entry__header">
+                <h4 data-area-name>Newport Beach, CA</h4>
+                <p>City &middot; Coastal Orange County</p>
+                <button type="button" data-area-show hidden>Show on map<span class="sr-only">: Newport Beach, CA</span></button>
+              </div>
+              <dl class="area-entry__details">
+                <div>
+                  <dt>Residential neighborhoods</dt>
+                  <dd>Corona del Mar, Balboa Island, Balboa Peninsula, Newport Coast, Newport Heights, Eastbluff, Dover Shores, Lido Isle, Big Canyon, Crystal Cove, Harbor View Homes</dd>
+                </div>
+                <div>
+                  <dt>ZIP codes</dt>
+                  <dd data-area-zips>92660, 92663, 92625, 92657, 92661, 92662</dd>
+                </div>
+              </dl>
+            </li>
+            <li id="city-orange" data-area-city>
+              <div class="area-entry__header">
+                <h4 data-area-name>Orange, CA</h4>
+                <p>City &middot; Central Orange County</p>
+                <button type="button" data-area-show hidden>Show on map<span class="sr-only">: Orange, CA</span></button>
+              </div>
+              <dl class="area-entry__details">
+                <div>
+                  <dt>Residential neighborhoods</dt>
+                  <dd>Old Towne Orange, Serrano Heights, Belmont Estates, Mabury Ranch, Olive, El Modena, Riverbend, Orange Hills</dd>
+                </div>
+                <div>
+                  <dt>ZIP codes</dt>
+                  <dd data-area-zips>92867, 92869, 92868, 92865, 92866</dd>
+                </div>
+              </dl>
+            </li>
+            <li id="city-placentia" data-area-city>
+              <div class="area-entry__header">
+                <h4 data-area-name>Placentia, CA</h4>
+                <p>City &middot; North Orange County</p>
+                <button type="button" data-area-show hidden>Show on map<span class="sr-only">: Placentia, CA</span></button>
+              </div>
+              <dl class="area-entry__details">
+                <div>
+                  <dt>Residential neighborhoods</dt>
+                  <dd>Alta Vista, Rose Crest, Northpoint, Placentia Village Groves, residential communities surrounding Old Town Placentia and Tri-City Park</dd>
+                </div>
+                <div>
+                  <dt>ZIP codes</dt>
+                  <dd data-area-zips>92870</dd>
+                </div>
+              </dl>
+            </li>
+            <li id="city-stanton" data-area-city>
+              <div class="area-entry__header">
+                <h4 data-area-name>Stanton, CA</h4>
+                <p>City &middot; West Orange County</p>
+                <button type="button" data-area-show hidden>Show on map<span class="sr-only">: Stanton, CA</span></button>
+              </div>
+              <dl class="area-entry__details">
+                <div>
+                  <dt>Residential neighborhoods</dt>
+                  <dd>Bradford Place, Crosspointe Village, Briar Oaks, residential communities surrounding Stanton Central Park and Harry M. Dotson Park</dd>
+                </div>
+                <div>
+                  <dt>ZIP codes</dt>
+                  <dd data-area-zips>90680</dd>
+                </div>
+              </dl>
+            </li>
+            <li id="city-tustin" data-area-city>
+              <div class="area-entry__header">
+                <h4 data-area-name>Tustin, CA</h4>
+                <p>City &middot; Central Orange County</p>
+                <button type="button" data-area-show hidden>Show on map<span class="sr-only">: Tustin, CA</span></button>
+              </div>
+              <dl class="area-entry__details">
+                <div>
+                  <dt>Residential neighborhoods</dt>
+                  <dd>Tustin Ranch, Tustin Legacy, Old Town Tustin, Columbus Grove, Columbus Square, Tustin Meadows, Laurelwood, Peppertree</dd>
+                </div>
+                <div>
+                  <dt>ZIP codes</dt>
+                  <dd data-area-zips>92780, 92782</dd>
+                </div>
+              </dl>
+            </li>
+            <li id="city-westminster" data-area-city>
+              <div class="area-entry__header">
+                <h4 data-area-name>Westminster, CA</h4>
+                <p>City &middot; West Orange County</p>
+                <button type="button" data-area-show hidden>Show on map<span class="sr-only">: Westminster, CA</span></button>
+              </div>
+              <dl class="area-entry__details">
+                <div>
+                  <dt>Residential neighborhoods</dt>
+                  <dd>Westminster Village, Indian Village, residential communities surrounding Little Saigon, Bolsa Avenue, and Westminster Civic Center</dd>
+                </div>
+                <div>
+                  <dt>ZIP codes</dt>
+                  <dd data-area-zips>92683</dd>
+                </div>
+              </dl>
+            </li>
+            <li id="city-yorba-linda" data-area-city>
+              <div class="area-entry__header">
+                <h4 data-area-name>Yorba Linda, CA</h4>
+                <p>City &middot; North Orange County</p>
+                <button type="button" data-area-show hidden>Show on map<span class="sr-only">: Yorba Linda, CA</span></button>
+              </div>
+              <dl class="area-entry__details">
+                <div>
+                  <dt>Residential neighborhoods</dt>
+                  <dd>East Lake Village, Vista del Verde, Kerrigan Ranch, Travis Ranch, Bryant Ranch, Yorba Linda Hills, Hidden Hills, Fairmont Hill, The Preserve</dd>
+                </div>
+                <div>
+                  <dt>ZIP codes</dt>
+                  <dd data-area-zips>92886, 92887</dd>
+                </div>
+              </dl>
+            </li>
+            </ul>
+
+            <h3 class="mt-16 mb-6 text-navy">County-Level Service Coverage</h3>
+            <div class="border border-divider bg-canvas p-6 sm:p-8">
+              <div class="area-entry__header">
+                <h4>Orange County, CA</h4>
+                <p>County &middot; Southern California</p>
+              </div>
+              <dl class="area-entry__details">
+                <div>
+                  <dt>Geographic coverage</dt>
+                  <dd>North Orange County, Central Orange County, South Orange County, West Orange County, and coastal Orange County</dd>
+                </div>
+                <div>
+                  <dt>ZIP codes</dt>
+                  <dd>Listed under the corresponding cities.</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <div data-reveal>
+            <div id="area-map" class="area-map" role="region" aria-label="Interactive service area map"
+                 data-area-map="../assets/data/service-areas.json">
+              <div class="area-map__bar">
+                <p data-area-map-status>Orange County service area</p>
+                <button type="button" data-area-map-reset hidden>Show all cities</button>
+              </div>
+              <div class="area-map__canvas" data-area-map-canvas>
+                <p><a href="https://www.openstreetmap.org/relation/396466" target="_blank" rel="noopener">Open Orange County on OpenStreetMap</a></p>
+              </div>
+            </div>
+            <p class="area-map__touch">Use two fingers to move and zoom the map.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__main">
+        <a href="#top" class="site-footer__logo">
+          <img src="../assets/images/logo.webp" width="500" height="327" loading="lazy" decoding="async"
+               alt="Santa Ana Mobile Auto Glass, back to top">
+        </a>
+
+        <nav class="site-footer__nav" aria-label="Footer">
+          <div>
+            <h2 id="footer-windshield" class="site-footer__label">Windshield</h2>
+            <ul class="site-footer__links" aria-labelledby="footer-windshield">
+              <li><a href="/windshield-repair/">Windshield repair</a></li>
+              <li><a href="/windshield-replacement/">Windshield replacement</a></li>
+              <li><a href="/adas-calibration/">ADAS calibration</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 id="footer-glass" class="site-footer__label">Windows and glass</h2>
+            <ul class="site-footer__links" aria-labelledby="footer-glass">
+              <li><a href="/auto-glass-repair/">Auto glass repair</a></li>
+              <li><a href="/auto-glass-replacement/">Auto glass replacement</a></li>
+              <li><a href="/car-window-replacement/">Car window replacement</a></li>
+              <li><a href="/side-window-replacement/">Side window replacement</a></li>
+              <li><a href="/rear-glass-replacement/">Rear glass replacement</a></li>
+              <li><a href="/window-regulator-repair/">Window regulator repair</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 id="footer-specialty" class="site-footer__label">Specialty vehicles</h2>
+            <ul class="site-footer__links" aria-labelledby="footer-specialty">
+              <li><a href="/tesla-windshield-repair-replacement/">Tesla windshields</a></li>
+              <li><a href="/semi-truck-windshield-repair-replacement/">Semi-truck windshields</a></li>
+              <li><a href="/rv-windshield-repair-replacement/">RV windshields</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 id="footer-company" class="site-footer__label">Company</h2>
+            <ul class="site-footer__links" aria-labelledby="footer-company">
+              <li><a href="/about-us/">About us</a></li>
+              <li><a href="/auto-glass-insurance/">Insurance</a></li>
+              <li><a href="/service-areas/" aria-current="page">Locations</a></li>
+              <li><a href="/contact-us/">Contact us</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="site-footer__contact">
+        <h2 class="sr-only">Contact</h2>
+        <p class="site-footer__phone"><a href="tel:+17145154284">(714) 515-4284</a></p>
+        <p>Monday to Sunday, 7 AM to 9 PM</p>
+        <address><a href="https://www.google.com/maps/search/?api=1&amp;query=1058+E+First+St,+Santa+Ana,+CA+92701" target="_blank" rel="noopener">1058 E First St, Santa Ana, CA 92701</a></address>
+      </div>
+
+      <div class="site-footer__bottom">
+        <div class="site-footer__legal">
+          <p>&copy; 2026 Santa Ana Mobile Auto Glass. All rights reserved.</p>
+          <a href="/privacy-policy/">Privacy Policy</a>
+          <a href="/terms-and-conditions/">Terms and Conditions</a>
+        </div>
+        <a href="#top" class="site-footer__top-link">
+          Back to top
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/gsap.min.js" defer></script>
+  <script src="../assets/js/ScrollTrigger.min.js" defer></script>
+  <script src="../assets/js/lenis.min.js" defer></script>
+  <script src="../assets/vendor/leaflet/leaflet.js" defer></script>
+  <script src="../main.js" defer></script>
+  <script src="../assets/js/service-map.js" defer></script>
+</body>
+</html>

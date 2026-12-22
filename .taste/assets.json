@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "hero_photo_auto_glass_repair",
+      "kind": "image",
+      "status": "existing",
+      "purpose": "Hero media: a real company photo of the technician repairing a windshield chip beside the branded van, proving on-site mobile service in Santa Ana.",
+      "requirements": [
+        "Use unaltered: no filters, duotones or orange overlays",
+        "Desktop frame uses aspect-ratio 0.97 with object-fit cover at object-position about 55% 45%; mobile 4:5 at 60% 50%; medium 4:3",
+        "Keep the technician's face, both gloved hands, the repair bridge and the van decal with (714) 515-4284 visible on desktop",
+        "Dark bottom gradient (rgba(0,0,0,.55) to transparent over the lower 35%) for the white caption",
+        "Alt: 'Santa Ana Mobile Auto Glass technician repairing a windshield chip beside the company van'",
+        "width=1254 height=1254 attributes, loading eager, fetchpriority high"
+      ],
+      "role": "photography",
+      "sectionIds": [
+        "hero"
+      ],
+      "aspectRatio": "1:1",
+      "composition": "A 1254x1254 square source. The branded white van with the orange logo and phone number fills the upper left, the technician in a black cap and polo is right of center, and gloved hands operate a chip-repair bridge on the windshield in the lower center-left. Palm trees and blue sky are at the top right. Crop to the 0.97 frame with minimal loss, and keep the lower 35% (windshield and hood) as the caption-safe area at bottom-left.",
+      "source": {
+        "kind": "user",
+        "reference": "user-reference-2",
+        "license": "Supplied by the site owner (project file Images/Auto Glass Repair.png)"
+      },
+      "destination": "assets/images/auto-glass-repair.png"
+    },
+    {
+      "id": "brand_logo",
+      "kind": "image",
+      "status": "existing",
+      "purpose": "Official Santa Ana Mobile Auto Glass logo in the header at left, linking to #top.",
+      "requirements": [
+        "Use unaltered at its native ratio; never recolor or redraw",
+        "About 60px tall on desktop, 52px on medium, 44px on compact",
+        "Alt: 'Santa Ana Mobile Auto Glass'",
+        "width=500 height=327 attributes"
+      ],
+      "role": "logo",
+      "sectionIds": [
+        "hero"
+      ],
+      "aspectRatio": "500:327",
+      "composition": "An orange shield badge with a navy car silhouette, a 'Santa Ana' slab wordmark and a 'MOBILE AUTO GLASS' line on a transparent background, centered with a small margin.",
+      "source": {
+        "kind": "project",
+        "reference": "Images/Logo.webp",
+        "license": "Owner's brand asset"
+      },
+      "destination": "assets/images/logo.webp"
+    },
+    {
+      "id": "font_onest",
+      "kind": "font",
+      "status": "ready",
+      "purpose": "The single brand typeface for the headline, eyebrow, body, navigation, buttons and caption.",
+      "requirements": [
+        "A variable TrueType font with a wght axis covering 400, 500, 600 and 700",
+        "Load with @font-face font-family 'Onest', font-weight 100 900, font-display swap, src assets/fonts/onest/Onest-VariableFont_wght.ttf format('truetype')",
+        "Verify via document.fonts.ready and document.fonts.check('700 1em Onest') and similar checks for 400, 500 and 600",
+        "Magic bytes 00 01 00 00 (TrueType) verified",
+        "Keep the OFL.txt license next to the font file"
+      ],
+      "role": "font",
+      "sectionIds": [
+        "hero"
+      ],
+      "source": {
+        "kind": "external",
+        "reference": "https://github.com/google/fonts/tree/main/ofl/onest",
+        "license": "SIL Open Font License 1.1 (assets/fonts/onest/OFL.txt)",
+        "contentType": "application/octet-stream"
+      },
+      "destination": "assets/fonts/onest/Onest-VariableFont_wght.ttf"
+    },
+    {
+      "id": "icon_arrow_up_right",
+      "kind": "icon",
+      "status": "ready",
+      "purpose": "Trailing arrow in the primary 'Call (714) 515-4284' button.",
+      "requirements": [
+        "Inline the SVG markup at 18px with stroke currentColor and aria-hidden='true'",
+        "Translates 2px up and right on hover and focus (not under reduced motion)"
+      ],
+      "role": "functional_icon",
+      "sectionIds": [
+        "hero"
+      ],
+      "aspectRatio": "1:1",
+      "composition": "Lucide arrow-up-right, 24x24 viewBox, 2px stroke.",
+      "source": {
+        "kind": "external",
+        "reference": "https://github.com/lucide-icons/lucide/blob/main/icons/arrow-up-right.svg",
+        "license": "ISC License (assets/icons/LICENSE-lucide.txt)"
+      },
+      "destination": "assets/icons/arrow-up-right.svg"
+    },
+    {
+      "id": "icon_menu",
+      "kind": "icon",
+      "status": "ready",
+      "purpose": "Menu disclosure button icon for navigation below 900px.",
+      "requirements": [
+        "Inline the SVG at 24px inside a 48x48 button with stroke currentColor and aria-hidden='true'",
+        "The button carries a visually hidden label 'Menu', aria-expanded and aria-controls"
+      ],
+      "role": "functional_icon",
+      "sectionIds": [
+        "hero"
+      ],
+      "aspectRatio": "1:1",
+      "composition": "Lucide menu (three horizontal lines), 24x24 viewBox, 2px stroke.",
+      "source": {
+        "kind": "external",
+        "reference": "https://github.com/lucide-icons/lucide/blob/main/icons/menu.svg",
+        "license": "ISC License (assets/icons/LICENSE-lucide.txt)"
+      },
+      "destination": "assets/icons/menu.svg"
+    }
+  ]
+}

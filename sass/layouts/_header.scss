@@ -1,0 +1,349 @@
+@use "../global" as *;
+
+// Main menu
+
+$menu-link: ".main-menu > li > :is(a:not(.button), .main-menu__trigger)";
+$menu-count: 4;
+$panel-ms: 700ms;
+
+@layer components {
+  // Menu toggle (mobile)
+  .menu-toggle {
+    display: inline-flex;
+    height: 3rem;
+    align-items: center;
+    gap: 0.875rem;
+    padding-inline: 1rem;
+    border: 1.5px solid var(--color-ink);
+    background: transparent;
+    color: var(--color-ink);
+    cursor: pointer;
+    transition: background-color 450ms $ease-brand, color 450ms $ease-brand;
+
+    &[aria-expanded="true"] {
+      background: var(--color-navy);
+      border-color: var(--color-navy);
+      color: var(--color-surface);
+    }
+  }
+
+  // Menu / Close label, rolls vertically
+  .menu-toggle__label {
+    display: grid;
+    height: 1.25rem;
+    overflow: hidden;
+    font-size: var(--text-label);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    line-height: 1.25rem;
+    text-transform: uppercase;
+
+    > span {
+      grid-area: 1 / 1;
+      transition: transform 550ms $ease-brand;
+    }
+
+    > span:last-child {
+      transform: translateY(100%);
+    }
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-toggle__label {
+    > span:first-child {
+      transform: translateY(-100%);
+    }
+
+    > span:last-child {
+      transform: none;
+    }
+  }
+
+  // Two bars that cross into an X
+  .menu-toggle__icon {
+    position: relative;
+    width: 1.375rem;
+    height: 0.75rem;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      height: 1px;
+      background: currentColor;
+      transition: transform 550ms $ease-brand, width 550ms $ease-brand, top 550ms $ease-brand;
+    }
+
+    &::before {
+      top: 0;
+      width: 100%;
+    }
+
+    &::after {
+      top: calc(100% - 1.5px);
+      width: 70%;
+    }
+  }
+
+  .menu-toggle:hover .menu-toggle__icon::after {
+    width: 100%;
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-toggle__icon {
+    &::before,
+    &::after {
+      top: calc(50% - 0.75px);
+      width: 100%;
+    }
+
+    &::before {
+      transform: rotate(45deg);
+    }
+
+    &::after {
+      transform: rotate(-45deg);
+    }
+  }
+
+  // Site nav
+  .main-menu {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  #{$menu-link} {
+    position: relative;
+    text-decoration: none;
+  }
+
+  // Mobile: full-height navy panel
+  @include max-lg {
+    // Fixed to the viewport so the panel always reaches the bottom edge,
+    // from just below the header (--nav-top) down to the screen bottom
+    .site-nav {
+      position: fixed;
+      inset: var(--nav-top, 8rem) 0 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2.5rem;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 1.5rem 1rem 2rem;
+      background: var(--color-navy);
+      color: var(--color-surface);
+      visibility: hidden;
+      clip-path: inset(0 0 100% 0);
+      transition:
+        clip-path 450ms $ease-brand,
+        visibility 0s linear 450ms;
+
+      @media (min-width: 640px) {
+        padding-inline: 2rem;
+      }
+    }
+
+    .site-nav[data-open] {
+      visibility: visible;
+      clip-path: inset(0);
+      transition:
+        clip-path $panel-ms $ease-brand,
+        visibility 0s;
+    }
+
+    .main-menu {
+      counter-reset: menu;
+    }
+
+    .main-menu > li {
+      position: relative;
+      overflow: hidden;
+      counter-increment: menu;
+    }
+
+    // Divider that draws in from the left
+    .main-menu > li::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      height: 1px;
+      background: rgb(255 254 245 / 0.16);
+      transform-origin: left;
+      transform: scaleX(0);
+      transition: transform 300ms $ease-brand;
+    }
+
+    #{$menu-link} {
+      display: grid;
+      grid-template-columns: 2.5rem 1fr auto;
+      align-items: baseline;
+      padding-block: 1.125rem;
+      font-family: "Geist", var(--font-sans);
+      font-size: clamp(1.875rem, 1.2rem + 3.4vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      transform: translateY(105%);
+      transition: transform 300ms $ease-brand, color 300ms $ease-brand;
+    }
+
+    // Index number
+    #{$menu-link}::before {
+      content: counter(menu, decimal-leading-zero) / "";
+      align-self: start;
+      padding-top: 0.5em;
+      font-family: var(--font-sans);
+      font-size: var(--text-label);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--color-accent);
+    }
+
+    // Arrow, nudges on hover
+    #{$menu-link}::after {
+      content: "";
+      align-self: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      background: currentColor;
+      opacity: 0.45;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10'/%3E%3Cpath d='M7 17 17 7'/%3E%3C/svg%3E") center / contain no-repeat;
+      transition: transform 450ms $ease-brand, opacity 450ms $ease-brand, color 450ms $ease-brand;
+    }
+
+    #{$menu-link}:hover,
+    #{$menu-link}:focus-visible,
+    #{$menu-link}[aria-current="page"] {
+      color: var(--color-accent);
+    }
+
+    #{$menu-link}:hover::after,
+    #{$menu-link}:focus-visible::after {
+      opacity: 1;
+      transform: translate(0.25rem, -0.25rem);
+    }
+
+    #{$menu-link}:focus-visible {
+      outline-offset: -2px;
+    }
+
+    .main-menu > .main-menu__cta {
+      display: none;
+    }
+
+    // Open: links rise in sequence, dividers draw
+    .site-nav[data-open] {
+      #{$menu-link} {
+        transform: none;
+        transition: transform 800ms $ease-brand, color 300ms $ease-brand;
+      }
+
+      .main-menu > li::after {
+        transform: scaleX(1);
+        transition: transform 900ms $ease-brand;
+      }
+
+      @for $i from 1 through $menu-count {
+        .main-menu > li:nth-child(#{$i}) > :first-child,
+        .main-menu > li:nth-child(#{$i})::after {
+          transition-delay: #{120 + ($i - 1) * 60}ms, 0ms;
+        }
+      }
+    }
+
+    // Contact block
+    .site-nav__footer {
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      transform: translateY(1rem);
+      transition: opacity 250ms $ease-brand, transform 250ms $ease-brand;
+    }
+
+    .site-nav[data-open] .site-nav__footer {
+      opacity: 1;
+      transform: none;
+      transition: opacity 700ms $ease-brand 380ms, transform 700ms $ease-brand 380ms;
+    }
+
+    .site-nav__phone {
+      align-self: flex-start;
+      font-family: "Geist", var(--font-sans);
+      font-size: clamp(1.625rem, 1.2rem + 2vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      text-decoration: none;
+      transition: color 300ms $ease-brand;
+
+      &:hover {
+        color: var(--color-accent);
+      }
+    }
+
+    .site-nav__hours {
+      margin-top: 0.25rem;
+      margin-bottom: 1.5rem;
+      font-size: var(--text-small);
+      color: rgb(255 254 245 / 0.7);
+    }
+  }
+
+  // Desktop: inline row
+  @include lg {
+    .main-menu {
+      flex-direction: row;
+      align-items: center;
+      gap: 2.25rem;
+    }
+
+    #{$menu-link} {
+      display: inline-flex;
+      min-height: 3rem;
+      align-items: center;
+      font-weight: 500;
+      color: var(--color-navy);
+    }
+
+    #{$menu-link}::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0.375rem;
+      left: 0;
+      height: 2px;
+      transform-origin: left;
+      transform: scaleX(0);
+      background: var(--color-accent);
+      transition: transform 450ms $ease-brand;
+    }
+
+    #{$menu-link}:hover::after,
+    #{$menu-link}:focus-visible::after,
+    #{$menu-link}[aria-current="page"]::after,
+    #{$menu-link}[aria-expanded="true"]::after {
+      transform: scaleX(1);
+    }
+  }
+
+  @include reduced-motion {
+    .site-nav,
+    .site-nav[data-open],
+    .site-nav__footer,
+    .site-nav[data-open] .site-nav__footer,
+    .main-menu > li::after,
+    #{$menu-link},
+    #{$menu-link}::after,
+    .menu-toggle__label > span,
+    .menu-toggle__icon::before,
+    .menu-toggle__icon::after {
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+    }
+  }
+}

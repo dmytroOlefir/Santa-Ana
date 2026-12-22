@@ -1,0 +1,67 @@
+/* Tailwind entry */
+@import "tailwindcss";
+
+/* Sass */
+@import "../../.build/main.css";
+
+/* Sources */
+@source not "../../node_modules";
+
+/* Design tokens */
+@theme {
+  /* Palette */
+  --color-canvas: #F7F6F2;
+  --color-surface: #FFFEF5;
+  --color-surface-alt: #EDECE2;
+  --color-ink: #111111;
+  --color-muted: #4E4D46;
+  --color-divider: #D9D8CF;
+  --color-control-border: #6A6961;
+  --color-accent: #F26A21;
+  --color-accent-hover: #D75600;
+  --color-on-accent: #000000;
+  --color-accent-text: #702900;
+  --color-focus-ring: #9A3C00;
+  --color-navy: #2d3149;
+
+  /* Type */
+  --font-sans: "Onest", ui-sans-serif, system-ui, sans-serif;
+
+  --text-body: clamp(1.0625rem, 1rem + 0.35vw, 1.3125rem);
+  --text-small: 0.9375rem;
+  --text-label: 0.8125rem;
+  --text-h1: clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem);
+  --text-h2: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+  --text-h3: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);
+
+  --tracking-label: 0.2em;
+  --tracking-headline: -0.03em;
+
+  /* Radius */
+  --radius-none: 0;
+  --radius-pill: 999px;
+
+  /* Breakpoints */
+  --breakpoint-*: initial;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+
+  /* Motion */
+  --ease-brand: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+/* Container */
+@utility container {
+  margin-inline: auto;
+  padding-inline: 1rem;
+
+  @media (min-width: 1280px) {
+    max-width: 79.5rem;
+  }
+  @media (min-width: 1536px) {
+    max-width: 92rem;
+  }
+}

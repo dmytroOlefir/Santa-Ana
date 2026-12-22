@@ -1,0 +1,46 @@
+{
+  "originalRequest": "I need a similar looking section. with my image and these text:\n\nH1: Santa Ana Mobile Auto Glass: Auto glass repair and windshield replacement in Santa Ana, CA\np: Santa Ana Mobile Auto Glass serves drivers throughout Santa Ana with auto glass repair, auto glass replacement, windshield repair, windshield replacement, ADAS calibration, car window replacement, rear glass replacement, side window replacement, window regulator service, Tesla windshield service, RV windshield service, and semi-truck windshield service.\nbutton 1: Call (714) 515-4284\nbutton 2: request auto glass service",
+  "subject": "Santa Ana Mobile Auto Glass, a mobile auto glass repair and windshield replacement service in Santa Ana, CA. Phone: (714) 515-4284.",
+  "pageType": "landing_page",
+  "scope": "A single hero section only, modeled closely on the supplied reference screenshot (the NYC glass repair hero) and using the supplied technician photo. The user explicitly asked for one section, so the usual eight-section minimum does not apply.",
+  "primaryGoal": "Get Santa Ana drivers to call right away or request auto glass service from the first screen.",
+  "audience": "Drivers in Santa Ana, CA with damaged auto glass, including car, Tesla, RV and semi-truck owners.",
+  "offer": "Mobile auto glass repair and replacement across Santa Ana, covering windshields, ADAS calibration, side, rear and car windows, window regulators, and Tesla, RV and semi-truck windshields.",
+  "primaryAction": "Call (714) 515-4284 (tel:+17145154284). The secondary action is Request auto glass service.",
+  "creativeControl": "Close adaptation: the user asked for a 'similar looking section', so follow the supplied reference's composition and styling and swap in the user's content, image and brand colors.",
+  "requiredContent": [
+    "Header bar (as in the reference): a logo at left taken from the brand mark visible in the supplied photo (orange shield with car silhouette and the text 'Santa Ana Mobile Auto Glass'), simple nav links at right, and a thin bottom divider",
+    "Hero copy column (left): a short uppercase eyebrow label with an accent dash before it, such as 'SANTA ANA AUTO GLASS SERVICES'",
+    "H1, exact text: 'Santa Ana Mobile Auto Glass: Auto glass repair and windshield replacement in Santa Ana, CA', set in a large, heavy, tight sans like the reference (smaller than the reference's three-word headline because this one is longer)",
+    "Paragraph, exact text: 'Santa Ana Mobile Auto Glass serves drivers throughout Santa Ana with auto glass repair, auto glass replacement, windshield repair, windshield replacement, ADAS calibration, car window replacement, rear glass replacement, side window replacement, window regulator service, Tesla windshield service, RV windshield service, and semi-truck windshield service.'",
+    "Buttons: primary solid dark rectangle 'Call (714) 515-4284' with an arrow icon, linking to tel:+17145154284; secondary outlined rectangle 'Request auto glass service' linking to a quote or contact anchor",
+    "Hero media (right): the supplied photo of the technician repairing a windshield chip beside the branded van, in a tall rectangular frame with a dark bottom gradient and a short white caption such as 'On-site windshield chip repair in Santa Ana'. The reference's slider controls are omitted because only one image was supplied"
+  ],
+  "constraints": [
+    "Use the user's exact H1, paragraph and button text. Button 2 may be displayed in sentence case as 'Request auto glass service'",
+    "Use the user's supplied image as the hero photo",
+    "Match the reference layout: a two-column split with copy at left and a tall image at right, square-cornered buttons, a warm off-white background, and dark text",
+    "Stack on mobile: eyebrow, H1, paragraph, then full-width buttons, then the image",
+    "Include a visible hero entrance animation (headline and copy stagger, image reveal inside its frame) and respect reduced motion",
+    "Do not invent testimonials, ratings, prices, warranties or certifications"
+  ],
+  "brandInputs": [
+    "Logo: orange (about #F26A21) shield badge with a dark navy car silhouette and 'Santa Ana / MOBILE AUTO GLASS' lettering. Source: the branded van, cap and shirt in the user's supplied photo",
+    "Brand colors: vivid orange plus dark navy/black, seen on the van decal and uniforms in the supplied photo",
+    "Phone number (714) 515-4284, from the user's text and shown on the van in the photo",
+    "Layout style: from the user's reference screenshot, a warm off-white canvas, a heavy geometric-grotesk headline, a small uppercase tracked eyebrow with an accent dash, and black solid and outlined square buttons"
+  ],
+  "assumptions": [
+    "Scope is just the hero section because the user asked for 'a similar looking section'",
+    "The reference's yellow accent (nav highlight, eyebrow dash) is replaced with the brand orange from the photo",
+    "The logo will be recreated or cropped only from the brand mark visible in the supplied photo. No new logo will be invented. If a clean logo file is supplied later, it replaces this",
+    "Nav items will be Home, Services, Areas We Serve, About and Contact, adapted from the reference",
+    "The reference's footer note (property types and service areas) becomes a small line such as 'Mobile service at your home or workplace · Serving Santa Ana, CA', which makes no unverified claims",
+    "The reference's slider arrows and counter are left out because only one image was supplied"
+  ],
+  "unresolved": [
+    "A clean vector or PNG logo file, if available",
+    "The target URL or form for the 'Request auto glass service' button"
+  ],
+  "explicitAnswers": []
+}

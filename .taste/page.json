@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "page": {
+    "title": "Santa Ana Mobile Auto Glass | Auto Glass Repair and Windshield Replacement in Santa Ana, CA",
+    "route": "/",
+    "description": "Mobile auto glass repair, windshield replacement, ADAS calibration, and car, rear and side window service in Santa Ana, CA. Call (714) 515-4284."
+  },
+  "architecture": {
+    "contract": "This page helps Santa Ana drivers with damaged auto glass confirm that their service is offered here, then call (714) 515-4284 or request auto glass service from the first screen.",
+    "mode": "persuade_convert",
+    "novelty": "low",
+    "grid": "12-column container, max-width 1320px, centered, gutter token clamp(1.25rem, 4vw, 3rem). In the hero, copy spans columns 1-6 (about 46%) and the photo spans columns 7-12 (about 54% minus a one-column gap), matching the reference's 34%/41.5% of the 2555px viewport inside an 83%-wide container.",
+    "signatureRule": "From the anchor: a left copy stack top-aligned with a tall, nearly square photo frame at right. The orange 2px dash before the uppercase eyebrow sits on the same top line as the photo's top edge, and the dash is echoed once more before the caption over the photo's bottom gradient.",
+    "rhythm": "A single-screen composition: header band (about 14% of the reference height), then the hero, whose content block takes about 75% of the remaining height, with a 1px divider and a muted two-line note closing the copy column level with the photo's bottom edge."
+  },
+  "navigation": [
+    {
+      "label": "Home",
+      "target": "#top"
+    },
+    {
+      "label": "Services",
+      "target": "#services"
+    },
+    {
+      "label": "Areas We Serve",
+      "target": "#areas"
+    },
+    {
+      "label": "About",
+      "target": "#about"
+    },
+    {
+      "label": "Contact",
+      "target": "#contact"
+    }
+  ],
+  "navigationDesign": {
+    "layoutCase": "reference-navigation",
+    "layout": "Follows user-reference-1's header. A full-width band on the canvas, about 14% of the reference height (2555x1456 reference: 205px; at 1440px wide about 112px), with a 1px #D9D8CF bottom divider running edge to edge. Images/Logo.webp sits at left, aligned to the container's left edge, about 60px tall at its native ratio (500x328), and links to #top with alt 'Santa Ana Mobile Auto Glass'. Five sentence-case links in Onest 500 at the body size sit at right with about 2.2rem gaps. The current link (Home) gets a 2px #F26A21 underline 6px below its baseline, and its text stays #111111. The reference's search icon is dropped because the site has no search. A compact 'Call (714) 515-4284' text link appears only at the compact breakpoint as part of the menu row.",
+    "behavior": [
+      "The header is static and is not sticky on desktop",
+      "Hover and focus-visible grow the orange underline from the left (scaleX 0 to 1, 200ms ease-out), and color stays #111111",
+      "The active link has aria-current='page' and a permanent underline",
+      "Focus-visible uses a 2px #9A3C00 outline with a 3px offset",
+      "Below 900px the links collapse into a 48x48 Menu button (Lucide menu icon with a visually hidden label, aria-expanded, aria-controls). It opens a full-width panel below the header with stacked 56px-tall links and the call link, and closes on Escape, link click or the button. Panel open: opacity plus a 12px translateY over 200ms ease-out"
+    ],
+    "transformation": {
+      "compact": "Below 600px: logo about 44px tall at left, a square 48px menu button at right, header height 72px, and the divider stays. Links live in the disclosure panel.",
+      "medium": "600-899px: logo 52px tall and a menu button. The disclosure panel holds the five links plus the 'Call (714) 515-4284' link.",
+      "expanded": "900px and up: full inline nav at right as in the reference, logo 60px tall, header about 112px tall at 1440px wide."
+    }
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "layoutFamily": "hero",
+      "layoutCases": [
+        "user-reference-1"
+      ],
+      "referenceDirectionId": "user-reference-1",
+      "purpose": "Confirm in one screen that Santa Ana Mobile Auto Glass handles the visitor's specific auto glass problem in Santa Ana, and get them to call or request service.",
+      "userQuestion": "Can this company fix my car's glass in Santa Ana, and how do I reach them right now?",
+      "stage": "act",
+      "dependencies": [],
+      "evidence": [
+        "Phone (714) 515-4284 comes from the user's text and appears on the van in Images/Auto Glass Repair.png",
+        "The service list is the user's own supplied paragraph",
+        "The photo shows the company's branded van, uniform and on-site windshield chip repair (Images/Auto Glass Repair.png, supplied by the user)"
+      ],
+      "copy": {
+        "eyebrow": "Santa Ana auto glass services",
+        "heading": "Santa Ana Mobile Auto Glass: Auto glass repair and windshield replacement in Santa Ana, CA",
+        "body": [
+          "Santa Ana Mobile Auto Glass serves drivers throughout Santa Ana with auto glass repair, auto glass replacement, windshield repair, windshield replacement, ADAS calibration, car window replacement, rear glass replacement, side window replacement, window regulator service, Tesla windshield service, RV windshield service, and semi-truck windshield service.",
+          "Mobile service at your home or workplace",
+          "Serving drivers throughout Santa Ana, CA",
+          "On-site windshield chip repair in Santa Ana"
+        ],
+        "callsToAction": [
+          {
+            "label": "Call (714) 515-4284",
+            "target": "tel:+17145154284"
+          },
+          {
+            "label": "Request auto glass service",
+            "target": "#contact"
+          }
+        ]
+      },
+      "layout": "Reference user-reference-1 is 2555x1456 as displayed (3022x1722 original). Desktop map, with percentages of the reference width W and height H: the container runs from x 8.3% to 91.7% W. The copy column runs from x 9.9% to 44% W (about 34% W). The photo frame runs from x 48.6% to 90.1% W (about 41.5% W), so the gap between columns is about 4.6% W. Vertically, the hero content starts 6.1% H below the header divider (header ends at 14.1% H). The eyebrow line (22.7% H) aligns with the photo's top edge (20.1% H, which allows for the dash cap offset). The photo runs from 20.1% to 95.6% H, a 1062x1099 box with a 0.97:1 aspect ratio (slightly taller than wide). Use aspect-ratio 0.97 on desktop, overriding the brand's 0.82 guide to match the reference pixels. Copy column order and positions: (1) eyebrow row, 2px x 48px #F26A21 dash, 20px gap, uppercase label 'Santa Ana auto glass services' in the brand label style (Onest 600, 0.8125rem, 0.2em tracking, #111111); (2) H1, starting about 4.4% H below the eyebrow, Onest 700 at the h1 token clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem), -0.03em tracking, 1.02 line height, #111111. The reference sets 3 lines across 29% H. The user's H1 is 15 words, so expect 4-5 lines at 1440px in a column about 560px wide. Allow 5 lines, max-width 100% of the column, text-wrap: balance. The H1 block must not exceed about 36% H; if it does, step down to the h2 token at medium widths only. (3) Paragraph, about 2.8% H below the H1, Onest 400 at the body token, 1.6 line height, #4E4D46, max-width 60ch. The reference runs 4 lines; the user's text runs about 6-7 lines at 1440px. (4) Button row, about 4% H below the paragraph: primary 'Call (714) 515-4284' (square, #111111 fill, white 600 label, 58px tall, Lucide arrow-up-right 18px trailing with 24px gap) and secondary 'Request auto glass service' (square, 1.5px #111111 border), with a 16px gap between them. The reference buttons are 349px and 325px wide by 94px at W, about 13.7% and 12.7% W; use auto width with 32px horizontal padding. (5) A 1px #D9D8CF divider 3.4% H below the buttons, spanning the full copy column. (6) Note, 2.7% H below the divider: two lines in the small token, Onest 400, #4E4D46, 1.5 line height: 'Mobile service at your home or workplace' / 'Serving drivers throughout Santa Ana, CA'. The note's last line should land near the photo's bottom edge; use align-items: stretch on the grid and justify the copy column to start, letting the photo set the row height. Photo frame: <figure> with a square-cornered, overflow-hidden <picture> of Images/Auto Glass Repair.png, object-fit cover, object-position about 55% 45% so the technician's face, both gloved hands, the repair bridge on the windshield and the van decal with (714) 515-4284 stay visible. Alt: 'Santa Ana Mobile Auto Glass technician repairing a windshield chip beside the company van'. A linear-gradient overlay runs from rgba(0,0,0,.55) at the bottom to transparent at 35% height. The figcaption sits bottom-left, inset 4.1% of the frame width from the left and about 14% of the frame height from the bottom (matching the reference caption at 84.5% H inside a frame ending at 95.6% H), with a 2px x 36px #F26A21 dash, 14px gap, and white Onest 600 text at the h3 token's small end (1.25rem): 'On-site windshield chip repair in Santa Ana'. The reference's slider arrows, counter and pause button are omitted because there is one image; the caption moves to the space they occupied, bottom-left. Mobile map (no mobile reference, derived): single column, order eyebrow, H1 (h1 token minimum 2.25rem, about 7-8 lines at 375px), paragraph, buttons stacked full-width (primary first, both 58px tall, 12px gap), divider, note, then the photo full-bleed within the gutters at aspect-ratio 4/5 with object-position 60% 50% (technician and hands centered; the van decal may crop at the left edge), caption inset 20px. Section padding top uses the section token on mobile (3rem) and about 6.1% H on desktop (89px at 1456px tall, which is inside the token range).",
+      "motion": {
+        "purpose": "spatial_continuity",
+        "trigger": "load",
+        "behavior": "On first paint, JS adds a hero-animate class only when the hero is in view at load and reduced motion is off. Copy rise: eyebrow row, H1, paragraph, button row and divider plus note animate opacity 0 to 1 and translateY 20px to 0 in reading order, with a 70ms stagger (4 steps, 280ms total, capped at 240ms by clamping the last two to 210ms). The eyebrow dash draws with scaleX 0 to 1 from transform-origin left over 480ms, starting with its label. Media reveal starts 120ms after the first copy item: the figure goes from opacity 0 to 1 over 500ms while the inner img animates from scale(1.06) translateY(12px) to scale(1) translateY(0) over 780ms inside the overflow-hidden frame, so the frame box never changes size. The caption dash then draws (480ms) and the caption text rises 12px to 0 (500ms) at 520ms. Uses the Web Animations API on owned elements with fill 'both' and keeps the final state. CSS defaults are the final visible state, with no opacity:0 class in CSS, so content shows if JS fails. Feedback: primary button background #111111 to #F26A21 and label to #111111 over 180ms ease-out, with the arrow translating 2px up and 2px right; secondary fills #111111 with a white label over 180ms; press translateY(1px) for 120ms. Transitions name explicit properties only, never 'all'.",
+        "durationMs": 780,
+        "easing": "cubic-bezier(0.2, 0.7, 0.1, 1)",
+        "reducedMotion": "With prefers-reduced-motion: reduce, no entrance animations run, all elements render in their final state at first paint and the dashes are fully drawn. Button and nav feedback keep only the color changes, without translate. Changing the preference during playback calls finish() on the owned animations."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [
+        "hero_photo_auto_glass_repair",
+        "brand_logo",
+        "font_onest",
+        "icon_arrow_up_right",
+        "icon_menu"
+      ],
+      "transformation": {
+        "compact": "Below 600px: one column in source order (eyebrow, H1, paragraph, full-width stacked buttons with Call first, divider, note, photo at 4:5). Nothing is hidden and the photo caption is kept. Tap targets are at least 48px tall.",
+        "medium": "600-1023px: still a single column, but the buttons sit side by side when they fit (otherwise they wrap), the copy max-width is 640px, and the photo spans the full container at 4:3 with the object-position keeping the van decal and technician in view. H1 at about 3rem, 4-6 lines.",
+        "expanded": "1024px and up: the two-column reference split with copy at about 46% and the photo at about 54% of the container, top-aligned. The photo uses aspect-ratio 0.97 and the note closes the copy column near the photo's bottom edge. At 1440px wide the whole hero plus header fits in about 1 viewport height (about 900px) when the H1 wraps to 4-5 lines."
+      }
+    }
+  ],
+  "responsive": [
+    "Breakpoints: compact below 600px, medium 600-1023px, expanded 1024px and up. Navigation collapses below 900px",
+    "No horizontal overflow at 320px. The H1 wraps naturally with overflow-wrap: break-word as a safety net",
+    "The phone CTA stays the first actionable control after the menu button in tab order on every width",
+    "The photo keeps a fixed aspect-ratio box at every width to prevent layout shift. It uses width and height attributes plus loading='eager' and fetchpriority='high'",
+    "Font loading: Onest with font-display: swap and a size-adjusted fallback to limit reflow of the multi-line H1"
+  ],
+  "interactions": [
+    "Call button: tel:+17145154284 with aria-label 'Call Santa Ana Mobile Auto Glass at (714) 515-4284'",
+    "Request auto glass service button links to #contact. There is no form in this single-section scope; the target is unresolved in the brief and is recorded for the owner",
+    "Nav links are in-page anchors (#top, #services, #areas, #about, #contact). Only #top exists in this scope. The rest are recorded as owner-provided destinations and must not throw errors",
+    "Mobile menu disclosure: a button with aria-expanded and aria-controls. Escape, an outside click or a link click closes it and returns focus to the button",
+    "Focus-visible on all controls: 2px #9A3C00 outline, 3px offset",
+    "Hover feedback never carries required information"
+  ],
+  "acceptanceCriteria": [
+    "The H1, paragraph and both button labels match the user's text exactly. Button 2 reads 'Request auto glass service'",
+    "Images/Logo.webp appears unaltered in the header and Images/Auto Glass Repair.png fills the hero photo frame, with the technician's hands, the repair tool and the van decal visible on desktop",
+    "At 1440px wide the layout reproduces the reference map: copy column at left about 46% of the container, photo at right about 54%, tops aligned with the eyebrow row, photo aspect about 0.97, a 1px divider and a two-line note below the buttons, and a caption with an orange dash bottom-left on the photo",
+    "There is no slider UI, no search icon, and no invented ratings, badges, warranties or claims",
+    "Square corners everywhere, Onest is loaded and verified via document.fonts.check for weights 400, 500, 600 and 700, and orange is used only for non-text marks and the primary hover fill",
+    "Browser evidence shows the hero copy rise, dash draw and photo settle on load. With reduced motion, everything renders final immediately. Reload with mid-scroll and resize cause no flicker or replay",
+    "Mobile at 375px: single column in the specified order, full-width stacked buttons with Call first, and the photo at 4:5 below the note",
+    "Lighthouse accessibility passes for contrast, landmark (header, main) and image alt. Tap targets are at least 48px"
+  ]
+}

@@ -1,0 +1,31 @@
+@use "variables" as *;
+
+@mixin md {
+  @media (min-width: $bp-md) {
+    @content;
+  }
+}
+
+@mixin lg {
+  @media (min-width: $bp-lg) {
+    @content;
+  }
+}
+
+@mixin xxl {
+  @media (min-width: $bp-2xl) {
+    @content;
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+@mixin max-lg {
+  @media (max-width: ($bp-lg - 0.02px)) {
+    @content;
+  }
+}

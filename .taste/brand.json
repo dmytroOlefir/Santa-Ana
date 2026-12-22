@@ -1,0 +1,249 @@
+{
+  "version": 1,
+  "foundation": {
+    "strategy": "extend",
+    "existingAssets": [
+      "Images/Logo.webp (orange shield badge with navy car silhouette, 'Santa Ana' slab-serif wordmark and 'MOBILE AUTO GLASS' sans line)",
+      "Images/Auto Glass Repair.png (user-supplied hero photo: technician repairing a windshield chip beside the branded white van, palm-lined street)",
+      "Images/*.png service photos (Side Window, RV, Car Window, Auto Glass Replacement, Semi Truck, Mobile Windshield Replacement/Repair, Rear Glass, Window Regulator, ADAS Calibration, Windshield Repair/Replacement)",
+      "Images/banner.webp and Images/windshield-repair-santa-ana-ca.webp",
+      "Content/Home Page.docx",
+      "User reference 1 (anchor): the NYC glass repair hero screenshot"
+    ],
+    "assetActions": [
+      {
+        "asset": "Images/Logo.webp",
+        "action": "protect",
+        "reason": "This is the verified official logo, and it matches the van, cap and shirt in the supplied photo. Use it unaltered in the header at its native aspect ratio, and never redraw or recolor it."
+      },
+      {
+        "asset": "Logo orange #F26A21 and navy #3A4566",
+        "action": "preserve",
+        "reason": "These are verified brand colors from the logo and vehicle livery. Orange becomes the page accent in place of the reference's yellow."
+      },
+      {
+        "asset": "Images/Auto Glass Repair.png",
+        "action": "protect",
+        "reason": "The user explicitly chose it as the hero image. Crop it to the tall frame, keeping the technician's hands, the repair tool and the van decal with the phone number in view."
+      },
+      {
+        "asset": "Other Images/* service photos",
+        "action": "preserve",
+        "reason": "These are real project imagery, available for later sections. They are not needed for this single hero."
+      },
+      {
+        "asset": "Typography",
+        "action": "create",
+        "reason": "There is no brand web typeface. The logo's slab-serif lettering is part of the image and is not reproduced as live type."
+      }
+    ],
+    "lockedDecisions": [
+      "Exact H1: 'Santa Ana Mobile Auto Glass: Auto glass repair and windshield replacement in Santa Ana, CA'",
+      "Exact paragraph text as supplied by the user",
+      "Button 1: 'Call (714) 515-4284' linking to tel:+17145154284. Button 2: 'Request auto glass service'",
+      "The hero image is Images/Auto Glass Repair.png",
+      "The logo is Images/Logo.webp, unaltered",
+      "Brand orange #F26A21 replaces the reference's yellow accent",
+      "The layout follows the user's reference: warm off-white canvas, two columns with copy at left and a tall photo at right, square buttons, and a thin header divider",
+      "No invented testimonials, ratings, prices, warranties or certifications"
+    ],
+    "assumptions": [
+      "The anchor's headline face is a geometric grotesk (DM Sans-like), so the sans category applies and the first drawn family, Onest, is used for everything. The anchor shows no mono",
+      "Orange at #F26A21 fails text contrast on off-white, so it is used for non-text marks (eyebrow dash, active nav underline, focus ring, caption rule, primary hover fill with dark text) and never for small text",
+      "The primary button stays near-black, as in the reference. Orange signals action through hover and focus states and the accent dash system",
+      "Navy #3A4566 from the logo is kept for the logo only. The UI ink stays near-black to match the reference"
+    ]
+  },
+  "creativeDirection": {
+    "summary": "A calm, sunlit, editorial local-trade hero: a warm paper-white canvas, heavy tight geometric headline, plain service paragraph, two blunt square buttons, and one tall real photo of a technician at work. The brand orange shows up in small, deliberate strokes that echo the logo and the van livery.",
+    "traits": [
+      {
+        "quality": "Heavy, tightly tracked sentence-case headline that dominates the left column",
+        "boundary": "not all caps or condensed, and not shrunk to body-like size despite the longer H1"
+      },
+      {
+        "quality": "Square, high-contrast controls in black ink",
+        "boundary": "not rounded, pill-shaped, or shadowed"
+      },
+      {
+        "quality": "Real documentary photography of the actual crew and van",
+        "boundary": "not stock imagery, illustrations, or tinted duotones"
+      },
+      {
+        "quality": "Orange used as a precise marker",
+        "boundary": "not large orange fills, orange body text, or orange gradients"
+      }
+    ],
+    "productiveTension": "A quiet, magazine-like layout on warm paper set against a loud orange trade logo and a bright Southern California street photo. Restraint in the UI lets the real brand and the real work carry the energy.",
+    "signatureDevice": {
+      "description": "The anchor's short horizontal accent dash before a tracked uppercase eyebrow, recolored to brand orange and reused as the caption rule over the photo's bottom gradient.",
+      "status": "candidate",
+      "invariants": [
+        "Dash is 2px tall and 36-48px wide in #F26A21, vertically centered on the label cap height",
+        "Always precedes an uppercase label with wide 0.18-0.22em tracking",
+        "Used at most once per block (eyebrow and photo caption), never as a bullet or a divider"
+      ]
+    },
+    "restraint": "One accent stroke per block, one photo, no cards, no shadows, no badges or trust chips. The reference's slider controls are dropped because only one image exists.",
+    "avoid": [
+      "Orange text on light backgrounds",
+      "Rounded corners on buttons or the photo frame",
+      "Drop shadows or glassmorphism",
+      "Invented review stars, 'licensed and insured' badges or years-in-business claims",
+      "Hand-drawn SVG icons (use an installed icon set such as Lucide for the arrow and phone)",
+      "Recoloring or redrawing the logo"
+    ]
+  },
+  "colorPalette": [
+    {
+      "name": "Light Canvas",
+      "value": "#F4F3EE",
+      "usage": "Dominant. canvas token in the light theme."
+    },
+    {
+      "name": "Light Surface",
+      "value": "#FFFEF5",
+      "usage": "Dominant. surface token in the light theme."
+    },
+    {
+      "name": "Light Surface alt",
+      "value": "#EDECE2",
+      "usage": "Supporting. surface alt token in the light theme."
+    },
+    {
+      "name": "Light Text",
+      "value": "#111111",
+      "usage": "Semantic. text token in the light theme."
+    },
+    {
+      "name": "Light Text muted",
+      "value": "#4E4D46",
+      "usage": "Semantic. text muted token in the light theme."
+    },
+    {
+      "name": "Light Divider",
+      "value": "#D9D8CF",
+      "usage": "Semantic. divider token in the light theme."
+    },
+    {
+      "name": "Light Control border",
+      "value": "#6A6961",
+      "usage": "Semantic. control border token in the light theme."
+    },
+    {
+      "name": "Light Accent",
+      "value": "#F26A21",
+      "usage": "Sparse accent. accent token in the light theme."
+    },
+    {
+      "name": "Light Accent hover",
+      "value": "#D75600",
+      "usage": "Semantic. accent hover token in the light theme."
+    },
+    {
+      "name": "Light On accent",
+      "value": "#000000",
+      "usage": "Semantic. on accent token in the light theme."
+    },
+    {
+      "name": "Light Accent text",
+      "value": "#702900",
+      "usage": "Sparse accent. accent text token in the light theme."
+    },
+    {
+      "name": "Light Focus ring",
+      "value": "#9A3C00",
+      "usage": "Semantic. focus ring token in the light theme."
+    }
+  ],
+  "typefaces": [
+    {
+      "family": "Onest",
+      "source": "Google Fonts (OFL): https://fonts.google.com/specimen/Onest, files at https://github.com/google/fonts/tree/main/ofl/onest",
+      "roles": [
+        "headline",
+        "eyebrow label",
+        "body",
+        "navigation",
+        "buttons",
+        "caption"
+      ],
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ]
+    }
+  ],
+  "interfaceDirection": "Warm off-white canvas (#F4F3EE) with a slightly lighter header band separated by a 1px warm-gray divider. Container max width is about 1320px with generous side gutters, and the hero uses a 46/54 split with copy at left and a tall photo at right, top-aligned with the eyebrow. The header has the logo at left (about 56-64px tall) and sentence-case nav links at right in 500 weight. The active link is marked with a 2px orange underline instead of orange text. The single label style is uppercase Onest 600 with 0.2em tracking at the label size, preceded by the orange dash. The H1 is Onest 700, -0.03em tracking, 1.02 line height, near-black, with a maximum width of about 13 words per line. The body paragraph is Onest 400 in muted warm gray (#5E5D57) at about 1.6 line height with a max width of about 60ch. Buttons are square (0 radius), 56-60px tall, sentence case and 600 weight. Below the buttons, a 1px divider is followed by a small two-line muted note. The photo frame is square-cornered with a bottom-to-top dark gradient (rgba(0,0,0,.55) to transparent over the lower 35%) and a white 600-weight caption preceded by the orange dash. There are no cards. Focus states use a 2px orange outline with a 3px offset. On mobile everything stacks: header (logo plus menu button), eyebrow, H1, paragraph, full-width stacked buttons, note, then the photo at a 4:5 ratio.",
+  "designTokens": {
+    "typeScale": {
+      "display": "clamp(2.75rem, 1.6rem + 4.2vw, 5.25rem)",
+      "h1": "clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem)",
+      "h2": "clamp(1.75rem, 1.2rem + 2vw, 2.75rem)",
+      "h3": "clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem)",
+      "body": "clamp(1.0625rem, 1rem + 0.35vw, 1.3125rem)",
+      "small": "0.9375rem",
+      "label": "0.8125rem"
+    },
+    "radius": {
+      "scale": [
+        "0"
+      ],
+      "pill": "999px"
+    },
+    "spacing": {
+      "section": "clamp(3rem, 6vw, 6.5rem)",
+      "gutter": "clamp(1.25rem, 4vw, 3rem)",
+      "stack": "clamp(1.25rem, 2.4vw, 2rem)"
+    },
+    "buttons": {
+      "primary": "Square (0 radius), solid #111111 fill, white sentence-case 600 label, 58px tall, 28-32px horizontal padding, trailing arrow-up-right icon. Hover and focus fill with #F26A21 and a #111111 label; the arrow shifts 2px up and right",
+      "secondary": "Square (0 radius), transparent with a 1.5px #111111 border, #111111 sentence-case 600 label, 58px tall. Hover fills #111111 with a white label"
+    },
+    "surfaces": "Single light surface throughout: the #F4F3EE canvas and a marginally lighter header with a 1px #DAD8CF divider. No cards and no shadows. The only dark area is the photo's bottom gradient behind its white caption. There is no light and dark section alternation in this one-section scope."
+  },
+  "imageDirection": {
+    "summary": "Real, sunlit documentary photos of the company's own technicians, van and work on customer vehicles in Santa Ana.",
+    "subjects": [
+      "Technician repairing a windshield chip beside the branded van (hero, supplied)",
+      "Optional for later sections: the supplied service photos in Images/"
+    ],
+    "treatment": "Full-color and ungraded, cropped to a tall rectangle (about 0.82:1 on desktop, 4:5 on mobile). Object position keeps the hands, the repair tool and the van decal with the phone number in view, with a lower dark gradient for the caption. Square corners and no border.",
+    "avoid": [
+      "Stock photography",
+      "Filters, duotones or orange overlays on the photo",
+      "Cropping out the technician's hands or the repair tool",
+      "Sliders or carousels for a single image"
+    ]
+  },
+  "motionDirection": {
+    "summary": "One short, confident load sequence that builds the hero in reading order, plus crisp control feedback. No scroll effects beyond the single section.",
+    "principles": [
+      "Hero copy rise on page load: eyebrow, H1, paragraph, buttons and note translate 16-24px up and fade in, in reading order, with a 70-80ms stagger capped at 240ms; 600-700ms; strong ease-out cubic-bezier(.2,.7,.1,1)",
+      "Hero media reveal on page load, starting about 120ms after the copy: the photo frame fades in while the image inside drifts from scale 1.06 to 1 and 12px up, so the photo settles within its fixed frame without layout shift; 750-800ms; soft ease-out",
+      "Accent dash draw on page load: the eyebrow dash and the caption dash grow from scaleX 0 to 1 from the left, tied to their label entrance; 450-500ms; ease-out",
+      "Button feedback on hover and focus: background and label color swap, and the arrow icon translates 2px up and right; 160-200ms; ease-out. On press the button moves translateY(1px) for 120ms",
+      "Nav feedback on hover and focus: the orange underline grows from the left under the link; 180-220ms; ease-out",
+      "Reduced motion: all entrances render in their final state immediately, and hover feedback keeps only the color changes"
+    ],
+    "avoid": [
+      "transition: all",
+      "Scale-from-zero entrances",
+      "Opacity-0 defaults in CSS. The final state is the default and JS prepares hidden states only before the first paint",
+      "Parallax or scroll-jacking",
+      "Perpetual floating or pulsing on the call button",
+      "Information that only appears on hover"
+    ]
+  },
+  "voice": {
+    "summary": "Plain, local and direct, like a trusted neighborhood tradesperson. It names services and the city clearly and leads with the phone number.",
+    "avoid": [
+      "Hype words such as 'best', '#1' or 'unbeatable'",
+      "Unverified claims about speed, price, warranty or certification",
+      "Jargon beyond standard service names",
+      "Exclamation marks"
+    ]
+  }
+}

@@ -1,0 +1,358 @@
+@use "../global" as *;
+
+// Services mega menu
+// One markup: full-width dropdown on desktop, accordion inside the navy panel on mobile.
+// Open state comes from the trigger's aria-expanded.
+
+$mega-open: '.main-menu__trigger[aria-expanded="true"] + .mega-menu';
+$arrow-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m13 6 6 6-6 6'/%3E%3C/svg%3E");
+$plus-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='M12 5v14'/%3E%3C/svg%3E");
+$minus-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
+$chevron-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+@layer components {
+  .main-menu__trigger {
+    width: 100%;
+    background: none;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .main-menu__chevron {
+    display: none;
+  }
+
+  .mega-menu__featured {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-decoration: none;
+  }
+
+  .mega-menu__media {
+    display: none;
+  }
+
+  .mega-menu__title {
+    font-family: "Geist", var(--font-sans);
+    font-weight: 700;
+    letter-spacing: var(--tracking-headline);
+    line-height: 1.15;
+  }
+
+  .mega-menu__label {
+    margin: 0;
+    font-size: var(--text-label);
+    font-weight: 600;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .mega-menu__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    > li > a {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      transition: color 300ms $ease-brand;
+    }
+  }
+
+  // Mobile: accordion in the navy panel
+  @include max-lg {
+    // Plus icon that turns into a minus (selectors match the header's specificity, so source order wins)
+    .main-menu > li > .main-menu__trigger::after {
+      mask-image: $plus-icon;
+    }
+
+    .main-menu > li > .main-menu__trigger:hover::after,
+    .main-menu > li > .main-menu__trigger:focus-visible::after {
+      opacity: 1;
+      transform: none;
+    }
+
+    .main-menu > li > .main-menu__trigger[aria-expanded="true"] {
+      color: var(--color-accent);
+
+      &::after {
+        opacity: 1;
+        transform: rotate(180deg);
+        mask-image: $minus-icon;
+      }
+    }
+
+    .mega-menu {
+      display: grid;
+      grid-template-rows: 0fr;
+      visibility: hidden;
+      transition:
+        grid-template-rows 450ms $ease-brand,
+        visibility 0s linear 450ms;
+    }
+
+    #{$mega-open} {
+      grid-template-rows: 1fr;
+      visibility: visible;
+      transition:
+        grid-template-rows 600ms $ease-brand,
+        visibility 0s;
+    }
+
+    .mega-menu__inner {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .mega-menu__layout {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      padding: 0.25rem 0 1.75rem 2.5rem;
+    }
+
+    // Featured block is desktop-only; on mobile/tablet its link sits in the Windshield list
+    .mega-menu__featured {
+      display: none;
+    }
+
+    .mega-menu__groups {
+      display: grid;
+      gap: 1.75rem;
+
+      @media (min-width: 640px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 2rem;
+      }
+    }
+
+    .mega-menu__label {
+      margin-bottom: 0.25rem;
+      color: rgb(255 254 245 / 0.55);
+    }
+
+    .mega-menu__list > li > a {
+      padding-block: 0.625rem;
+      font-size: 1.0625rem;
+      font-weight: 500;
+      line-height: 1.35;
+
+      &:hover,
+      &:focus-visible {
+        color: var(--color-accent);
+      }
+
+    }
+  }
+
+  // Desktop: full-width dropdown under the header
+  @include lg {
+    .main-menu__trigger {
+      gap: 0.375rem;
+      width: auto;
+    }
+
+    .main-menu__chevron {
+      display: block;
+      width: 1rem;
+      height: 1rem;
+      background: currentColor;
+      mask: $chevron-icon center / contain no-repeat;
+      transition: transform 450ms $ease-brand;
+    }
+
+    .main-menu__trigger[aria-expanded="true"] > .main-menu__chevron {
+      transform: rotate(180deg);
+    }
+
+    // Hover bridge: while open, covers the gap between the trigger and the panel
+    // so moving the pointer down to the panel doesn't close the menu. JS sets --mega-gap.
+    .main-menu__trigger[aria-expanded="true"]::before {
+      content: "";
+      position: absolute;
+      top: 100%;
+      inset-inline: 0;
+      height: var(--mega-gap, 0);
+    }
+
+    .mega-menu {
+      position: absolute;
+      inset-inline: 0;
+      top: 100%;
+      z-index: 20;
+      overflow: hidden;
+      background: var(--color-canvas);
+      box-shadow: 0 24px 48px -24px rgb(17 17 17 / 0.25);
+      visibility: hidden;
+      clip-path: inset(0 0 100% 0);
+      transition:
+        clip-path 350ms $ease-brand,
+        visibility 0s linear 350ms;
+    }
+
+    #{$mega-open} {
+      visibility: visible;
+      clip-path: inset(0 0 -4rem 0);
+      transition:
+        clip-path 550ms $ease-brand,
+        visibility 0s;
+    }
+
+    // Same box as the `container` utility (@apply would also pull in Tailwind's built-in container widths)
+    .mega-menu__clip {
+      margin-inline: auto;
+      padding-inline: 1rem;
+
+      @media (min-width: 1280px) {
+        max-width: 79.5rem;
+      }
+
+      @include xxl {
+        max-width: 92rem;
+      }
+    }
+
+    .mega-menu__layout {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      opacity: 0;
+      transform: translateY(-0.5rem);
+      transition: opacity 200ms $ease-brand, transform 200ms $ease-brand;
+    }
+
+    #{$mega-open} .mega-menu__layout {
+      opacity: 1;
+      transform: none;
+      transition: opacity 500ms $ease-brand 120ms, transform 600ms $ease-brand 120ms;
+    }
+
+    // Featured: navy block that bleeds to the left edge
+    .mega-menu__featured {
+      position: relative;
+      isolation: isolate;
+      padding: 2.5rem 2.5rem 2.5rem 0;
+      color: var(--color-surface);
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        right: 0;
+        left: -100vw;
+        z-index: -1;
+        background: var(--color-navy);
+      }
+    }
+
+    // Corner brackets, matching .area-list. Sits outside the clipping frame.
+    .mega-menu__media {
+      position: relative;
+      display: block;
+      width: 100%;
+      margin-bottom: 1.5rem;
+
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        z-index: 1;
+        width: 1rem;
+        height: 1rem;
+        border-color: var(--color-accent);
+        border-style: solid;
+        border-width: 0;
+        pointer-events: none;
+      }
+
+      &::before {
+        top: -0.625rem;
+        left: -0.625rem;
+        border-top-width: 2px;
+        border-left-width: 2px;
+      }
+
+      &::after {
+        right: -0.625rem;
+        bottom: -0.625rem;
+        border-right-width: 2px;
+        border-bottom-width: 2px;
+      }
+    }
+
+    // Clips the hover zoom to the frame
+    .mega-menu__frame {
+      position: relative;
+      aspect-ratio: 2 / 1;
+      overflow: hidden;
+    }
+
+    .mega-menu__image {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 45%;
+      transition: transform 900ms $ease-brand;
+    }
+
+    .mega-menu__featured:hover .mega-menu__image {
+      transform: scale(1.03);
+    }
+
+    .mega-menu__title {
+      font-size: var(--text-h3);
+    }
+
+    .mega-menu__desc {
+      margin-top: 0.5rem;
+      margin-bottom: 1.5rem;
+      font-size: var(--text-small);
+      line-height: 1.55;
+      color: rgb(255 254 245 / 0.75);
+    }
+
+    .mega-menu__groups {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2.5rem;
+      padding: 2.5rem 0 2.5rem 3rem;
+    }
+
+    .mega-menu__label {
+      padding-bottom: 0.5rem;
+      margin-bottom: 0.5rem;
+      border-bottom: 1px solid var(--color-divider);
+      color: var(--color-accent-text);
+    }
+
+    .mega-menu__list > li > a {
+      gap: 0.125rem;
+      padding-block: 0.625rem;
+      font-weight: 400;
+      line-height: 1.3;
+      color: var(--color-navy);
+
+      &:hover,
+      &:focus-visible {
+        color: var(--color-accent-text);
+      }
+    }
+  }
+
+  @include reduced-motion {
+    .mega-menu,
+    .mega-menu__layout,
+    .mega-menu__image,
+    .main-menu__chevron {
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+    }
+  }
+}

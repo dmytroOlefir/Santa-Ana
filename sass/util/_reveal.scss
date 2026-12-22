@@ -1,0 +1,9 @@
+// Scroll reveal: main.js sets "hidden" on blocks below the first screen and
+// animates them in. Screen only, so printed pages are always complete.
+@layer components {
+  @media screen {
+    [data-reveal="hidden"] {
+      opacity: 0;
+    }
+  }
+}

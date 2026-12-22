@@ -1,0 +1,1274 @@
+// Components
+
+@use "../global" as *;
+
+@layer components {
+  // Forces h2 sizing on mobile (below md), overriding any other size class
+  .h2-mob {
+    @media (max-width: ($bp-md - 0.02px)) {
+      font-size: var(--text-h2);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+  }
+
+  .button {
+    @apply inline-flex min-h-12 items-center justify-center gap-6 rounded-none border-[1.5px] px-5 sm:min-h-14 sm:px-8
+      text-small font-semibold leading-tight no-underline;
+    // Fill fades; text color swaps in one step midway. Fading both makes the label
+    // pass through the background color and blink out.
+    transition:
+      background-color 450ms var(--ease-brand),
+      border-color 450ms var(--ease-brand),
+      color 0s linear 90ms;
+  }
+
+  .button--primary {
+    @apply border-accent bg-accent text-on-accent
+      hover:bg-transparent hover:text-ink
+      focus-visible:bg-accent focus-visible:text-on-accent;
+  }
+
+  .button--secondary {
+    @apply border-navy bg-navy text-surface
+      hover:bg-transparent hover:text-navy
+      focus-visible:bg-navy focus-visible:text-surface;
+  }
+
+  // Buttons placed on a navy background: keep text readable on hover
+  .button--on-navy {
+    @apply hover:text-surface;
+  }
+
+  // Accent dash
+  .accent-dash {
+    @apply inline-block h-0.5 w-12 flex-none origin-left bg-accent;
+  }
+
+  // Check list
+  .check-list {
+    @apply m-0 grid list-none grid-cols-1 p-0 sm:grid-cols-2 sm:gap-x-10;
+
+    > li {
+      @apply relative border-t border-divider py-4 pl-9 text-navy;
+    }
+
+    > li::before {
+      content: "";
+      @apply absolute top-[1.4rem] left-1.5 h-3 w-1.5 rotate-45 border-r-2 border-b-2 border-accent;
+    }
+  }
+
+  // Check list light
+  .check-list--light {
+    > li {
+      @apply border-white/20 text-surface;
+    }
+
+    > li::before {
+      @apply border-accent;
+    }
+  }
+
+  // Quote card
+  .quote-card {
+    @apply relative isolate self-start p-6 shadow-xl shadow-black/20 sm:p-10;
+
+    &::before {
+      content: "";
+      @apply pointer-events-none absolute inset-0 -z-10 bg-surface;
+    }
+
+    input,
+    select,
+    textarea {
+      @apply bg-canvas transition-[border-color,background-color,box-shadow] duration-450 ease-brand;
+
+      &:hover {
+        @apply border-ink;
+      }
+
+      &:focus-visible {
+        @apply bg-white;
+        outline: none;
+        box-shadow: inset 0 -3px 0 var(--color-accent);
+      }
+    }
+
+    select {
+      appearance: none;
+      padding-right: 2.75rem;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%232d3149' stroke-width='1.75'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 1.25rem;
+    }
+  }
+
+  // Map embed: the iframe ignores the pointer until the user opts in, so it
+  // can't capture touch swipes or wheel events (which would break Lenis
+  // smooth scrolling on desktop)
+  [data-map]:not([data-active]) {
+    cursor: pointer;
+
+    iframe {
+      pointer-events: none;
+    }
+  }
+
+  .map-hint {
+    @apply absolute bottom-4 left-1/2 z-10 inline-flex -translate-x-1/2;
+  }
+
+  // Mouse users: hint appears on hover or keyboard focus
+  @media (hover: hover) and (pointer: fine) {
+    .map-hint {
+      opacity: 0;
+      transition: opacity 0.2s var(--ease-brand);
+    }
+
+    [data-map]:hover .map-hint,
+    .map-hint:focus-visible {
+      opacity: 1;
+    }
+  }
+
+  [data-map][data-active] .map-hint {
+    display: none;
+  }
+
+  .quote-card__frame {
+    @apply pointer-events-none absolute -z-20 hidden bg-accent;
+    inset: 1.25rem -1.25rem -1.25rem 1.25rem;
+
+    @include lg {
+      display: block;
+    }
+  }
+
+  .quote-card__header {
+    @apply mb-8 border-b border-divider pb-6;
+  }
+
+  .quote-card__eyebrow {
+    @apply mb-3 flex items-center gap-3 text-label font-semibold uppercase tracking-label text-accent-text;
+
+    > .accent-dash {
+      @apply w-8;
+    }
+  }
+
+  .quote-card__grid {
+    @apply grid grid-cols-1 gap-x-5 gap-y-5 sm:grid-cols-2;
+  }
+
+  .quote-card__full {
+    @apply sm:col-span-2;
+  }
+
+  .quote-card__submit {
+    @apply mt-2 grid grid-cols-1 items-end gap-5 sm:grid-cols-[10rem_1fr];
+  }
+
+  .quote-card__note {
+    @apply mt-5 text-label text-muted;
+  }
+
+  // Feature grid
+  .feature-grid {
+    position: relative;
+
+    &::before,
+    &::after {
+      content: "";
+      @apply pointer-events-none absolute size-4 border-accent;
+    }
+
+    &::before {
+      @apply -top-2.5 -left-2.5 border-t-2 border-l-2;
+    }
+
+    &::after {
+      @apply -right-2.5 -bottom-2.5 border-r-2 border-b-2;
+    }
+
+    > li {
+      @apply flex flex-col bg-surface p-6 sm:p-8;
+    }
+
+    > li > h3 {
+      @apply mt-6 mb-2 text-xl leading-snug tracking-normal text-navy;
+    }
+
+    > li > p {
+      @apply text-base text-muted;
+    }
+
+    > li > p + p {
+      @apply mt-3;
+    }
+  }
+
+  // Feature grid icon
+  .feature-grid__icon {
+    @apply inline-flex size-12 flex-none items-center justify-center bg-navy text-accent;
+
+    > svg {
+      @apply size-6 fill-none stroke-current;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  // Labelled item: bold lead-in above the description
+  .feature-grid > li:not(.feature-grid__cta) > p > strong {
+    @apply mt-6 mb-2 block text-xl leading-snug font-semibold text-navy;
+  }
+
+  .feature-grid > .feature-grid__cta {
+    @apply justify-between gap-6 bg-navy;
+
+    > p {
+      @apply text-base text-surface;
+    }
+
+    > .feature-grid__icon {
+      @apply bg-accent text-navy;
+    }
+  }
+
+  // Feature grid as a compact checklist: icon and label side by side
+  .feature-grid--list {
+    > li {
+      @apply flex-row items-center gap-5 p-5 sm:p-6;
+    }
+
+    > li > p {
+      @apply font-semibold leading-snug text-navy;
+    }
+  }
+
+  // Brand grid
+  .brand-grid {
+    > li {
+      @apply flex h-32 items-center justify-center bg-surface px-6 sm:h-36 lg:px-10;
+    }
+
+    > li > img {
+      @apply h-auto max-h-16 w-auto max-w-full object-contain opacity-70 grayscale mix-blend-multiply
+        transition-[filter,opacity] duration-450 ease-brand motion-reduce:transition-none lg:max-h-20;
+    }
+
+    > li:hover > img {
+      @apply opacity-100 grayscale-0;
+    }
+
+    > li > .brand-grid__logo--sm {
+      @apply max-h-10 lg:max-h-12;
+    }
+  }
+
+  .brand-grid__wordmark {
+    @apply text-2xl font-bold uppercase tracking-[0.08em] text-ink/70 lg:text-3xl;
+  }
+
+  // Service cards
+  .service-card {
+    @apply relative isolate flex aspect-4/5 flex-col justify-end overflow-hidden bg-navy text-surface;
+
+    > img {
+      @apply absolute inset-0 -z-20 size-full object-cover
+        transition-transform duration-900 ease-brand motion-reduce:transition-none;
+    }
+
+    &::before {
+      content: "";
+      @apply absolute inset-0 -z-10 transition-opacity duration-700 ease-brand motion-reduce:transition-none;
+      background: linear-gradient(to top, rgb(17 19 32 / 0.92) 0%, rgb(17 19 32 / 0.55) 45%, rgb(17 19 32 / 0.1) 75%);
+    }
+
+    &::after {
+      content: "";
+      @apply absolute inset-0 -z-10 bg-navy/45 opacity-0 transition-opacity duration-700 ease-brand motion-reduce:transition-none;
+    }
+
+    > h3 {
+      @apply px-6 text-2xl leading-tight text-surface sm:px-8 lg:text-3xl;
+    }
+  }
+
+  // Service card description
+  .service-card__desc {
+    @apply grid grid-rows-[0fr] px-6 opacity-0 sm:px-8
+      transition-[grid-template-rows,opacity] duration-700 ease-brand motion-reduce:transition-none;
+
+    > p {
+      @apply min-h-0 overflow-hidden text-base text-surface/90;
+    }
+  }
+
+  // Service card link
+  .service-card__link {
+    @apply mx-6 mt-6 mb-6 self-start sm:mx-8 sm:mb-8;
+
+    &::after {
+      content: "";
+      @apply absolute inset-0;
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  .service-card:hover,
+  .service-card:has(:focus-visible) {
+    > img {
+      @apply scale-105;
+    }
+
+    &::after {
+      @apply opacity-100;
+    }
+
+    .service-card__desc {
+      @apply mt-3 grid-rows-[1fr] opacity-100;
+    }
+  }
+
+  .service-card:has(:focus-visible) {
+    @apply outline-3 outline-offset-3 outline-focus-ring;
+  }
+
+  @media (hover: none) {
+    .service-card .service-card__desc {
+      @apply mt-3 grid-rows-[1fr] opacity-100;
+    }
+  }
+
+  // Link label: full text on desktop, "Learn more" on mobile/tablet
+  .service-card__link-short {
+    @apply hidden;
+  }
+
+  // Mobile and tablet: taller cards, overlay and description always on
+  @include max-lg {
+    .service-card {
+      @apply aspect-2/3;
+
+      &::after {
+        @apply opacity-100;
+      }
+    }
+
+    .service-card .service-card__desc {
+      @apply mt-3 grid-rows-[1fr] opacity-100;
+    }
+
+    .service-card__link-full {
+      @apply hidden;
+    }
+
+    .service-card__link-short {
+      @apply inline;
+    }
+  }
+
+  // Slider
+  .slider {
+    container-type: inline-size;
+    --slider-gap: 1rem;
+    --slider-full: 1;
+    --slider-peek: 0.15;
+
+    @media (min-width: 640px) { --slider-full: 1; --slider-peek: 0.5; --slider-gap: 1.5rem; }
+    @media (min-width: 1024px) { --slider-full: 2; --slider-peek: 0.3; }
+    @media (min-width: 1280px) { --slider-full: 3; --slider-peek: 0.2; }
+  }
+
+  .slider__track {
+    @apply -my-2 flex list-none snap-x snap-mandatory overflow-x-auto overscroll-x-contain py-2;
+    --slider-bleed: calc(50vw - 50cqw);
+    margin-inline: calc(var(--slider-bleed) * -1);
+    padding-inline: var(--slider-bleed);
+    scroll-padding-inline: var(--slider-bleed);
+    gap: var(--slider-gap);
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    > li {
+      @apply flex-none snap-start;
+      width: calc((100% - var(--slider-full) * var(--slider-gap)) / (var(--slider-full) + var(--slider-peek)));
+    }
+  }
+
+  .slider__controls {
+    @apply mt-8 flex justify-start gap-3 sm:justify-end;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .slider__button {
+    @apply inline-flex size-14 items-center justify-center border-[1.5px] border-navy bg-transparent text-navy
+      hover:bg-navy hover:text-surface
+      disabled:pointer-events-none disabled:opacity-35;
+    // Same as .button: icon color swaps midway instead of fading through the fill
+    transition:
+      background-color 450ms var(--ease-brand),
+      opacity 450ms var(--ease-brand),
+      color 0s linear 90ms;
+
+    > svg {
+      @apply size-6 fill-none stroke-current;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  // Image decor
+  .image-decor {
+    position: absolute;
+    z-index: -1;
+    top: -0.75rem;
+    right: -0.75rem;
+    bottom: 0.75rem;
+    left: 0.75rem;
+    background: var(--color-accent);
+    pointer-events: none;
+
+    @media (max-width: 639.98px) {
+      display: none;
+    }
+
+    @include md {
+      top: 1.25rem;
+      right: -1.25rem;
+      bottom: -1.25rem;
+      left: 1.25rem;
+    }
+  }
+
+  // Pricing
+  .price-eyebrow {
+    @apply mb-4 flex items-center gap-3 text-label font-semibold uppercase tracking-label text-accent-text;
+
+    > .accent-dash {
+      @apply w-8;
+    }
+  }
+
+  .price-factors {
+    @apply m-0 list-none border-b border-divider p-0;
+    counter-reset: factor;
+
+    > li {
+      @apply relative border-t border-divider py-4 pl-10 text-base text-muted;
+      counter-increment: factor;
+    }
+
+    > li::before {
+      content: counter(factor, decimal-leading-zero);
+      @apply absolute top-4.5 left-0 text-label font-bold tracking-wider text-accent-text tabular-nums;
+    }
+
+    > li > strong {
+      @apply block font-semibold text-navy;
+    }
+  }
+
+  .price-cta {
+    @apply mt-8 bg-navy p-6 text-surface sm:p-8;
+
+    > p {
+      @apply text-base text-surface/80;
+    }
+
+    > .button {
+      @apply mt-6;
+    }
+  }
+
+  .price-cta__phone {
+    @apply mt-3 inline-block text-3xl font-bold tracking-tight text-surface no-underline tabular-nums
+      transition-colors duration-450 ease-brand hover:text-accent;
+    font-family: "Geist", var(--font-sans);
+  }
+
+  .price-group {
+    @apply relative border border-divider border-t-navy bg-surface px-6 pt-7 pb-3 sm:px-8 sm:pt-8;
+    border-top-width: 3px;
+    box-shadow: 0 1px 2px rgb(17 17 17 / 0.04), 0 12px 32px -16px rgb(45 49 73 / 0.18);
+  }
+
+  .price-group__header {
+    @apply mb-2 border-b border-navy pb-5;
+
+    > h3 {
+      @apply text-xl leading-snug tracking-tight text-navy sm:text-2xl;
+    }
+  }
+
+  .price-table {
+    @apply m-0;
+
+    > div {
+      @apply flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-divider/70 py-3.5;
+    }
+
+    > div:first-child {
+      @apply border-t-0;
+    }
+
+    > div > dt {
+      @apply flex min-w-0 flex-[1_1_12rem] items-baseline gap-3 text-base text-ink;
+    }
+
+    // Dotted leader between service and price
+    > div > dt::after {
+      content: "";
+      @apply hidden min-w-6 flex-1 translate-y-[-0.3em] border-b-2 border-dotted border-divider sm:block;
+    }
+
+    > div > dd {
+      @apply m-0 ml-0 text-left text-base font-semibold whitespace-nowrap text-navy tabular-nums sm:ml-auto sm:text-right md:text-lg;
+      font-family: "Geist", var(--font-sans);
+    }
+  }
+
+  .price-table__label {
+    @apply mr-1.5 font-sans text-small font-normal italic text-muted normal-case;
+  }
+
+  .price-table > div > .price-table__quote {
+    @apply font-sans text-small font-normal italic whitespace-normal text-muted;
+  }
+
+  // Process: pinned odometer counter (lg+) beside a scroll-linked step rail.
+  // main.js sets --progress (0-1), --step (0-based) and data-complete (last
+  // step reached) on [data-process], plus data-state="done|active|next" on
+  // each step. Without JS everything is shown at full strength and the
+  // counter stays hidden.
+  .process-counter {
+    @apply mt-14 hidden text-navy opacity-0 transition-opacity duration-700 lg:block;
+
+    [data-process][data-ready] & {
+      @apply opacity-100;
+    }
+  }
+
+  .process-counter__number {
+    @apply flex items-start leading-none tabular-nums;
+
+    > span {
+      @apply block;
+      height: 1em;
+    }
+
+    font-family: "Geist", var(--font-sans);
+    font-size: clamp(7rem, 3rem + 6vw, 10rem);
+    font-weight: 150;
+    letter-spacing: -0.06em;
+    transition: color 0.6s $ease-brand;
+
+    [data-process][data-complete] & {
+      @apply text-accent;
+    }
+  }
+
+  .process-counter__wheel {
+    @apply overflow-hidden;
+
+    > span {
+      @apply flex flex-col;
+      transform: translateY(calc(var(--step, 0) * -1em));
+      transition: transform 0.8s $ease-brand;
+    }
+
+    > span > span {
+      @apply block;
+      height: 1em;
+    }
+  }
+
+  .process-counter__meta {
+    @apply mt-6 flex items-center gap-5 text-label font-semibold uppercase tracking-label text-muted;
+  }
+
+  .process-counter__bar {
+    @apply relative h-px max-w-60 flex-1 bg-divider;
+
+    &::after {
+      content: "";
+      @apply absolute inset-0 origin-left bg-accent;
+      transform: scaleX(var(--progress, 0));
+    }
+  }
+
+  .process-steps {
+    --rail: 2.5rem;
+    @apply relative m-0 list-none p-0 lg:pt-3;
+    padding-left: var(--rail);
+    counter-reset: step;
+
+    @include md {
+      --rail: 4rem;
+    }
+
+    // Rail track + scroll-linked fill
+    &::before,
+    &::after {
+      content: "";
+      @apply absolute top-3 bottom-0 left-1 w-px lg:top-6;
+    }
+
+    &::before {
+      @apply bg-divider;
+    }
+
+    &::after {
+      @apply -ml-px w-0.5 origin-top bg-accent;
+      left: calc(0.25rem + 0.5px);
+      transform: scaleY(var(--progress, 0));
+    }
+
+    > li {
+      @apply relative pb-14 md:pb-20 lg:pb-28;
+      counter-increment: step;
+    }
+
+    > li:last-child {
+      @apply pb-0;
+    }
+
+    // "Step 01" label
+    > li::before {
+      content: "Step " counter(step, decimal-leading-zero);
+      @apply mb-3 block text-label font-semibold uppercase tracking-label text-muted;
+    }
+
+    > li:last-child::before {
+      content: "Final step";
+    }
+
+    // Rail node
+    > li::after {
+      content: "";
+      @apply absolute top-1 size-2.5 border border-navy bg-surface;
+      left: calc(var(--rail) * -1 + 0.25rem - 4.5px);
+      transition: transform 0.5s $ease-brand, background-color 0.4s, border-color 0.4s, box-shadow 0.5s;
+    }
+
+    > li > h3 {
+      @apply mb-3 text-navy;
+    }
+
+    > li > p {
+      @apply max-w-140 text-base text-muted md:text-lg;
+    }
+
+    > li > p + p {
+      @apply mt-4;
+    }
+
+    // Scroll states (only once JS is running)
+    [data-ready] & > li > * {
+      transition: opacity 0.6s $ease-brand, transform 0.6s $ease-brand;
+    }
+
+    [data-ready] & > li[data-state="next"] > * {
+      @apply opacity-30;
+    }
+
+    [data-ready] & > li[data-state="done"] > * {
+      @apply opacity-60;
+    }
+
+    [data-ready] & > li[data-state="next"] > p {
+      transform: translateY(0.5rem);
+    }
+
+    [data-ready] & > li[data-state="done"]::after {
+      @apply bg-navy;
+    }
+
+    [data-ready] & > li[data-state="active"]::before {
+      @apply text-accent-text;
+    }
+
+    [data-ready] & > li[data-state="active"]::after {
+      @apply border-accent bg-accent;
+      transform: scale(1.4);
+      box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-accent) 18%, transparent);
+    }
+
+    @include reduced-motion {
+      &,
+      & > li > *,
+      & > li::after {
+        transition: none !important;
+      }
+
+      [data-ready] & > li[data-state="next"] > p {
+        transform: none;
+      }
+    }
+  }
+
+  @include reduced-motion {
+    .process-counter__wheel > span,
+    .process-counter__number {
+      transition: none;
+    }
+  }
+
+  // Process footer: receipt note + call prompt
+  .process-cta {
+    @apply mt-14 flex flex-col gap-6 border-t border-divider pt-8 md:mt-20
+      lg:flex-row lg:items-center lg:justify-between lg:gap-16;
+  }
+
+  .process-cta__receipt {
+    @apply flex items-center gap-5;
+
+    > p {
+      @apply max-w-130 text-base text-muted;
+    }
+  }
+
+  .process-cta__action {
+    > p {
+      @apply md:text-lg text-navy;
+    }
+  }
+
+  // Service areas: city grid with pin markers, Santa Ana as home base
+  .area-list {
+    --pin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E");
+    @apply relative m-0 grid list-none gap-px border border-divider bg-divider p-0 grid-cols-1 sm:grid-cols-3;
+
+    // Corner brackets, matching .feature-grid
+    &::before,
+    &::after {
+      content: "";
+      @apply pointer-events-none absolute size-4 border-accent;
+    }
+
+    &::before {
+      @apply -top-2.5 -left-2.5 border-t-2 border-l-2;
+    }
+
+    &::after {
+      @apply -right-2.5 -bottom-2.5 border-r-2 border-b-2;
+    }
+
+    > li {
+      @apply relative bg-surface py-4 pr-3 pl-10 text-base font-medium text-navy sm:pr-5 sm:pl-12;
+    }
+
+    > li::before {
+      content: "";
+      @apply absolute top-[1.2rem] left-3.5 size-4.5 bg-accent sm:left-5;
+      mask: var(--pin) center / contain no-repeat;
+    }
+
+    // ", CA" is visually dropped on phones so names fit two columns
+    > li > span {
+      @apply font-normal text-muted max-sm:sr-only;
+    }
+  }
+
+  .area-list--light {
+    @apply border-white/15 bg-white/15;
+
+    > li {
+      @apply bg-navy text-surface;
+    }
+  }
+
+  .area-list > .area-list__home {
+    @apply col-span-full flex flex-wrap items-baseline gap-y-2 bg-navy py-5 md:text-lg font-semibold text-surface;
+
+    &::before {
+      @apply top-[1.6rem];
+    }
+
+    > span {
+      @apply text-surface/70 max-sm:not-sr-only;
+    }
+
+    > em {
+      @apply ml-auto self-center bg-accent px-2 py-1 text-label font-semibold not-italic uppercase tracking-label text-on-accent;
+    }
+  }
+
+  .area-cta {
+    @apply mt-8 flex flex-col items-start gap-5 border-t border-divider pt-8;
+
+    > p {
+      @apply text-base text-muted;
+    }
+  }
+
+  // Inline call prompt under an area list
+  .area-call {
+    @apply mt-8 md:text-lg text-navy;
+  }
+
+  .area-call--light {
+    @apply text-surface/80;
+  }
+
+  // Phone number inside running text: bold Geist, orange underline
+  .phone-link {
+    @apply font-bold whitespace-nowrap text-navy tabular-nums underline decoration-accent decoration-2 underline-offset-4
+      transition-colors duration-450 ease-brand hover:text-accent-text;
+    font-family: "Geist", var(--font-sans);
+  }
+
+  // On dark backgrounds
+  .phone-link--light {
+    @apply text-surface hover:text-accent;
+  }
+
+  // FAQ: topic chips (scroll strip on mobile), hairline text index on desktop + accordion answers
+  .faq {
+    container-type: inline-size;
+    @apply grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-16;
+  }
+
+  .faq__tabs {
+    --faq-bleed: calc(50vw - 50cqw);
+    @apply -my-1 flex snap-x gap-2 overflow-x-auto overscroll-x-contain py-1;
+    margin-inline: calc(var(--faq-bleed) * -1);
+    padding-inline: var(--faq-bleed);
+    scroll-padding-inline: var(--faq-bleed);
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    > [role="tab"] {
+      @apply inline-flex flex-none snap-start items-center gap-3 border-[1.5px] border-navy bg-transparent px-4 py-3
+        text-left text-small font-semibold leading-snug whitespace-nowrap text-navy
+        transition-[background-color,color,border-color,box-shadow] duration-450 ease-brand motion-reduce:transition-none
+        hover:bg-surface;
+    }
+
+    > [role="tab"][aria-selected="true"] {
+      @apply bg-navy text-surface;
+    }
+
+    > [role="tab"]:focus-visible {
+      outline-offset: -5px;
+    }
+
+    // Desktop: quiet text index on hairlines, no boxes
+    @include lg {
+      @apply col-span-4 m-0 flex-col gap-0 overflow-visible border-t border-divider p-0;
+
+      > [role="tab"] {
+        @apply relative items-baseline border-0 border-b border-divider bg-transparent py-3.5 pr-0 pl-0 text-base font-medium whitespace-normal text-muted
+          transition-[color,padding-left] hover:bg-transparent hover:text-navy;
+        box-shadow: none;
+      }
+
+      // Accent dash grows in for the active topic
+      > [role="tab"]::after {
+        content: "";
+        @apply absolute top-1/2 left-0 h-0.5 w-0 -translate-y-1/2 bg-accent
+          transition-[width] duration-450 ease-brand motion-reduce:transition-none;
+      }
+
+      > [role="tab"][aria-selected="true"] {
+        @apply bg-transparent pl-10 font-semibold text-navy;
+        box-shadow: none;
+      }
+
+      > [role="tab"][aria-selected="true"]::after {
+        @apply w-6;
+      }
+
+      > [role="tab"]:focus-visible {
+        outline-offset: 2px;
+      }
+    }
+  }
+
+  .faq__panels {
+    @include lg {
+      @apply sticky top-40;
+      grid-column: span 8 / span 8;
+    }
+  }
+
+  .faq__list {
+    > details:last-child {
+      @apply border-b;
+    }
+
+    > details {
+      @apply border-t border-divider;
+      interpolate-size: allow-keywords;
+    }
+
+    > details::details-content {
+      @apply overflow-clip;
+      block-size: 0;
+      transition: block-size 0.45s var(--ease-brand), content-visibility 0.45s allow-discrete;
+    }
+
+    > details[open]::details-content {
+      block-size: auto;
+    }
+
+    > details > summary {
+      @apply flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-navy sm:py-6;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      // Plus / minus toggle: thin unframed cross, rotates into a minus
+      &::after {
+        content: "";
+        @apply mt-1.5 size-5 flex-none max-sm:mt-1.25 max-sm:size-3.5 bg-no-repeat
+          transition-[rotate,background-size] duration-450 ease-brand motion-reduce:transition-none;
+        --toggle-color: var(--color-navy);
+        background-image:
+          linear-gradient(var(--toggle-color), var(--toggle-color)),
+          linear-gradient(var(--toggle-color), var(--toggle-color));
+        background-position: center;
+        background-size: 100% 1.5px, 1.5px 100%;
+      }
+
+      &:hover::after {
+        --toggle-color: var(--color-accent);
+      }
+
+      &:focus-visible {
+        outline-offset: 4px;
+      }
+    }
+
+    // Open: vertical bar collapses while the cross turns, leaving an orange minus
+    > details[open] > summary::after {
+      --toggle-color: var(--color-accent);
+      rotate: 180deg;
+      background-size: 100% 1.5px, 1.5px 0;
+    }
+
+    > details > summary > h3 {
+      @apply max-sm:text-[1.0625rem] md:text-lg leading-snug tracking-normal text-navy sm:text-xl;
+    }
+
+    > details > p {
+      @apply max-w-180 pr-14 pb-6 text-base text-muted max-sm:pr-0 max-sm:text-small;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq__list > details::details-content {
+      transition: none;
+    }
+  }
+
+  // Two-column reference table (row headers + descriptions), sits in a .price-group card
+  .doc-table {
+    @apply w-full border-collapse text-left;
+
+    th[scope="col"] {
+      @apply pb-4 align-bottom text-label font-semibold uppercase tracking-label text-muted;
+    }
+
+    th[scope="row"] {
+      @apply w-2/5 pr-6 align-top text-base font-semibold text-navy md:text-lg;
+      font-family: "Geist", var(--font-sans);
+    }
+
+    td {
+      @apply align-top text-base text-muted;
+    }
+
+    tbody > tr {
+      @apply border-t border-divider/70;
+    }
+
+    tbody > tr:first-child {
+      @apply border-navy;
+    }
+
+    tbody th,
+    tbody td {
+      @apply py-4 sm:py-5;
+    }
+
+    // Below md: a single-column list, service name above its description
+    @media (max-width: 47.99rem) {
+      &,
+      thead,
+      tbody,
+      tr,
+      th[scope],
+      tbody td {
+        display: block;
+        width: auto;
+        padding: 0;
+      }
+
+      // The row headers speak for themselves; keep only the description label
+      thead th:first-child {
+        @apply sr-only;
+      }
+
+      thead th:last-child {
+        padding-bottom: 1rem;
+      }
+
+      tbody > tr {
+        padding-block: 1.25rem;
+      }
+
+      thead.sr-only + tbody > tr:first-child {
+        padding-top: 0;
+      }
+
+      tbody > tr:last-child {
+        padding-bottom: 0.75rem;
+      }
+
+      tbody th[scope="row"] {
+        margin-bottom: 0.25rem;
+        font-size: 1.125rem;
+        line-height: 1.4;
+      }
+    }
+  }
+
+  // Hours side card
+  .hours-card {
+    @apply flex flex-col items-start border border-divider border-t-4 border-t-accent bg-canvas p-6 sm:p-8;
+
+    > h2 {
+      @apply mt-6 mb-3 text-navy;
+    }
+
+    > p {
+      @apply text-base text-muted;
+    }
+
+    > dl {
+      @apply my-6 flex w-full flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-y border-divider py-4;
+    }
+
+    > dl > dt {
+      @apply text-base font-semibold text-navy;
+    }
+
+    > dl > dd {
+      @apply m-0 md:text-lg font-bold whitespace-nowrap text-navy tabular-nums;
+      font-family: "Geist", var(--font-sans);
+    }
+  }
+
+  // Booking CTA: phone + hours row, call action
+  .book-cta__details {
+    @apply my-8 flex flex-wrap gap-x-12 gap-y-5 sm:gap-x-16;
+
+    dt {
+      @apply mb-1 text-label font-semibold uppercase tracking-label text-surface/60;
+    }
+
+    dd {
+      @apply m-0 md:text-lg font-bold text-surface tabular-nums;
+      font-family: "Geist", var(--font-sans);
+    }
+  }
+
+  .book-cta__details--on-light {
+    dt {
+      @apply text-muted;
+    }
+
+    dd {
+      @apply text-navy;
+    }
+  }
+
+  .book-cta__action {
+    @apply flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6;
+
+    > .button {
+      @apply flex-none whitespace-nowrap;
+    }
+
+    > p {
+      @apply max-w-90 text-small text-surface/70;
+    }
+  }
+
+
+  // Booking: weather forecast strip (weatherwidget.io iframe, colors set via data-* in HTML)
+  .weather-strip {
+    @apply grid grid-cols-1 gap-6 border-t border-surface/15 pt-10 lg:grid-cols-12 lg:items-center lg:gap-16;
+  }
+
+  .weather-strip__intro {
+    @apply lg:col-span-4;
+
+    > p:not(.weather-strip__label) {
+      @apply max-w-90 text-small text-surface/70;
+    }
+  }
+
+  .weather-strip__label {
+    @apply mb-2 text-label font-semibold uppercase tracking-label text-surface/60;
+  }
+
+  .weather-strip__widget {
+    @apply min-h-24 border border-surface/15 bg-navy lg:col-span-8;
+
+    > .weatherwidget-io {
+      @apply block text-small text-surface/60 no-underline;
+    }
+  }
+
+  // Legal page: numbered contents index (sticky on lg) beside the document
+  .legal-toc {
+    > p {
+      @apply mb-4 text-label font-semibold uppercase tracking-label text-muted;
+    }
+
+    > ol {
+      @apply m-0 list-none border-t border-divider p-0;
+      counter-reset: toc;
+    }
+
+    > ol > li {
+      counter-increment: toc;
+    }
+
+    > ol > li > a {
+      @apply flex gap-4 border-b border-divider py-3 text-small font-medium leading-snug text-muted no-underline
+        transition-colors duration-450 ease-brand hover:text-navy;
+    }
+
+    > ol > li > a::before {
+      content: counter(toc, decimal-leading-zero);
+      @apply flex-none font-bold text-accent-text tabular-nums;
+    }
+  }
+
+  // Policy document: numbered sections, readable measure
+  .legal {
+    counter-reset: legal;
+
+    > section {
+      @apply border-t border-divider py-10 first:border-t-0 first:pt-0 last:pb-0 md:py-14;
+      counter-increment: legal;
+    }
+
+    > section > h2 {
+      @apply mb-6 text-navy;
+    }
+
+    > section > h2::before {
+      content: counter(legal, decimal-leading-zero);
+      @apply mb-3 block font-sans text-label font-bold tracking-wider text-accent-text tabular-nums;
+    }
+
+    > section > h3 {
+      @apply mt-8 mb-3 text-lg leading-snug tracking-normal text-navy md:text-xl;
+    }
+
+    > section > p {
+      @apply mb-4 max-w-180 text-base text-muted md:text-lg;
+    }
+
+    > section > p:last-child {
+      @apply mb-0;
+    }
+
+    > section > ul {
+      @apply m-0 mb-6 grid max-w-180 list-none grid-cols-1 p-0 last:mb-0;
+    }
+
+    > section > ul > li {
+      @apply relative border-b border-divider/70 py-3 pl-7 text-base text-ink;
+    }
+
+    > section > ul > li::before {
+      content: "";
+      @apply absolute top-[1.3rem] left-0 size-2 bg-accent;
+    }
+
+    > section > ul > li:first-child {
+      @apply border-t border-t-divider/70;
+    }
+  }
+
+  // Two-column list variant for short items
+  .legal > section > .legal__cols {
+    @apply sm:grid-cols-2 sm:gap-x-8;
+
+    > li:nth-child(2) {
+      @apply sm:border-t sm:border-t-divider/70;
+    }
+  }
+
+  // Grouped data categories (personal, vehicle, website)
+  .legal__groups {
+    @apply mt-8 grid grid-cols-1 gap-px border border-divider bg-divider md:grid-cols-3;
+
+    > div {
+      @apply bg-surface p-6;
+    }
+
+    > div > h3 {
+      @apply mb-4 text-lg leading-snug tracking-normal text-navy;
+    }
+
+    > div > ul {
+      @apply m-0 list-none p-0;
+    }
+
+    > div > ul > li {
+      @apply relative py-1.5 pl-5 text-base text-muted;
+    }
+
+    > div > ul > li::before {
+      content: "";
+      @apply absolute top-[0.85rem] left-0 size-1.5 bg-accent;
+    }
+  }
+
+  // Unverified content awaiting the owner's input
+  .legal__pending {
+    @apply border-l-4 border-accent bg-canvas px-5 py-4;
+  }
+
+  // Contact details block closing the policy
+  .legal__contact {
+    @apply mt-8 grid grid-cols-1 gap-px border border-divider border-t-4 border-t-accent bg-divider sm:grid-cols-2;
+
+    > div {
+      @apply bg-canvas p-5 sm:p-6;
+    }
+
+    dt {
+      @apply mb-1 text-label font-semibold uppercase tracking-label text-muted;
+    }
+
+    dd {
+      @apply m-0 text-base font-semibold text-navy md:text-lg;
+    }
+  }
+
+}

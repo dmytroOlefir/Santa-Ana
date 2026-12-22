@@ -1,0 +1,49 @@
+// Decor
+
+@use "../global" as *;
+
+@layer components {
+  // Grid
+  .decor-grid {
+    position: relative;
+    isolation: isolate;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgb(45 49 73 / 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgb(45 49 73 / 0.06) 1px, transparent 1px);
+      background-size: 3rem 3rem;
+      background-position: -1px -1px;
+      mask-image: radial-gradient(ellipse 70% 80% at 0% 0%, #000 0%, transparent 70%);
+    }
+  }
+
+  // Glare
+  .decor-glare {
+    position: relative;
+    isolation: isolate;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        linear-gradient(
+          115deg,
+          transparent 14%,
+          rgb(255 255 255 / 0.04) 22%,
+          transparent 30%,
+          transparent 32%,
+          rgb(255 255 255 / 0.03) 33%,
+          transparent 34.5%
+        );
+    }
+  }
+}
