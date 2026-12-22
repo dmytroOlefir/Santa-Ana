@@ -380,6 +380,26 @@
     const started = form.querySelector('[data-form-started]');
     if (started) started.value = String(Date.now());
 
+    // Self-hosted CAPTCHA: the server keeps the answer in the session; this only shows the question.
+    const question = form.querySelector('[data-captcha-question]');
+    const answer = form.querySelector('input[name="captcha"]');
+    const loadChallenge = async () => {
+      if (!question) return;
+      try {
+        const res = await fetch('/send-quote.php?challenge=1', {
+          credentials: 'same-origin',
+          headers: { Accept: 'application/json' },
+        });
+        const data = await res.json();
+        question.textContent = data.question
+          ? `Security check: ${data.question}`
+          : 'Security check unavailable. Please call us.';
+      } catch {
+        question.textContent = 'Security check unavailable. Please call us.';
+      }
+    };
+    loadChallenge();
+
     const setStatus = (message, state) => {
       if (!status) return;
       status.textContent = message;
@@ -433,6 +453,9 @@
         setStatus('We could not reach the server. Please call us at (714) 515-4284.', 'error');
       } finally {
         submit.disabled = false;
+        // Each answer is single-use, so fetch a new question and clear the old answer
+        if (answer) answer.value = '';
+        loadChallenge();
       }
     });
   });

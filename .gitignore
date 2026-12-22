@@ -1,3 +1,6 @@
 node_modules/
 .DS_Store
 .build/
+
+# Contains the mailbox password: upload to the server by hand, never commit
+send-quote.php
